@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Alimenta a Menki</title>
-<meta name="claude:search" content="Juego de prueba donde un grupo de amigos alimenta a una sola criatura compartida, un zorrito azul con orejas de alas que crece en cinco etapas. Cada jugador crea su usuario, gana comida en seis minijuegos (lluvia de comida, burbujas, vuelo, torre, parejas y receta), junta monedas para activar artefactos y comprar mochilas animadas, lee anuncios y compite en un ranking mensual con jugadores simulados. Mascota virtual tipo tamagotchi en tonos durazno e índigo.">
+<meta name="claude:search" content="Juego de prueba donde un grupo de amigos alimenta a una sola criatura compartida, un zorrito azul con orejas de alas que crece en cinco etapas. Cada jugador crea su usuario, gana comida en nueve minijuegos, junta monedas para activar artefactos, comprar mochilas animadas y vestir a su propio Menki, personaliza su perfil, lee anuncios y compite en un ranking mensual con jugadores simulados. Mascota virtual tipo tamagotchi en tonos durazno e índigo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#29235a">
 <meta name="apple-mobile-web-app-title" content="Menki">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=10">
 </head><body data-v="menki">
 <p id="offline" hidden role="status">Sin conexión. Reintentando...</p>
 <div id="auth" hidden><form id="form">
@@ -24,7 +25,8 @@
 </form></div>
 <div id="app" hidden>
 <header><h1>Alimenta a Menki</h1>
- <nav aria-label="Secciones"><a href="#menki">Menki</a><a href="#juegos">Juegos</a><a class="r" href="#ranking">Ranking</a></nav>
+ <nav aria-label="Secciones"><a href="#menki">Menki</a><a href="#juegos">Juegos</a><a href="#perfil">Perfil</a><a class="r" href="#ranking">Ranking</a></nav>
+ <button id="snd"></button>
  <button id="inst">Instalar app</button></header>
 <section id="play" class="v">
  <div id="scene">
@@ -45,13 +47,17 @@
  <div id="tray">
   <div class="row"><div><h2>Tu mochila: <span id="cap"></span></h2><p class="note" id="next"></p></div>
    <p id="purse"><span id="coin"></span><b id="coins"></b> monedas</p></div>
+  <div id="antojo" hidden><span id="aico"></span><div><b id="atxt"></b><div class="bar"><i id="abar"></i></div><small id="amio"></small></div><button id="acof" class="main" hidden>Abrir cofre</button></div>
   <div class="track"><i id="cool"></i></div>
   <div id="foods"></div>
   <button id="chest"></button>
+  <div id="racha"><div class="row"><div><b id="rtxt"></b><p class="note" id="rnota"></p></div><button id="rbtn" class="main"></button></div><ol id="rdias"></ol></div>
   <h2 class="gap">Artefactos</h2><p class="note">Cada comida que das te deja monedas. Úsalas para alimentar más rápido por un rato.</p>
   <div id="arts"></div>
-  <h2 class="gap">Mochilas</h2><p class="note">Se compran una vez, son tuyas para siempre y todos las ven en el ranking.</p>
-  <ul id="packs"></ul>
+  <h2 class="gap">Tienda</h2><p class="note">Se compra una vez y es tuyo para siempre, aunque cambie el mes. Vístelo todo en tu <a href="#perfil">perfil</a>.</p>
+  <div class="two gap2" id="tshop"></div>
+  <ul id="packs" class="tienda"></ul>
+  <div id="ropas" hidden><div class="chips" id="tipos"></div><ul id="ropa" class="tienda"></ul></div>
  </div>
  <details id="lab"><summary>Panel de prueba</summary>
   <p class="note">Solo para esta demo: los demás jugadores son simulados y el tiempo va acelerado.</p>
@@ -63,10 +69,26 @@
 <section id="zone" class="v">
  <h2>Zona de juegos</h2><p class="note">Lo que ganas entra directo a tu mochila. <span id="plays"></span></p>
  <div id="games"></div>
- <h2>Qué tan rara es cada comida</h2><ul id="odds"></ul>
+ <h2>Qué tan rara es cada comida</h2><p class="note">Los demás juegos dan mejor comida que la lluvia.</p>
+ <table><thead><tr><th>Comida</th><th>Gratis</th><th>Lluvia</th><th>Otros juegos</th></tr></thead><tbody id="odds"></tbody></table>
 </section>
+<section id="perfil" class="v"><div class="pf">
+ <div><div class="quien"><i class="av" id="pav"></i><div><h2 id="pnom"></h2><p id="pfra" class="note"></p></div></div><div class="carta"><canvas id="mio" width="560" height="490" role="img" aria-label="Tu Menki con la ropa y la mochila que elegiste"></canvas></div></div>
+ <div><div class="chips" id="ptabs"></div>
+  <div data-t="ropa"><p class="note gap2">Este Menki es solo tuyo y no se reinicia cada mes.</p>
+  <p id="sinropa">Todavía no tienes ropa. Cómprala con tus monedas en la <a href="#menki">tienda</a>.</p><ul id="puesta" class="tienda"></ul></div>
+  <div data-t="foto"><h3>Qué mostrar</h3><div class="chips" id="ptipo"></div>
+  <input type="file" id="pfile" accept="image/*,video/*" hidden aria-label="Elegir foto, GIF o video"><button id="psub" type="button">Subir foto, GIF o video</button>
+  <p class="note">De los videos se usan los primeros 4 segundos, sin sonido. La ve todo el que juega.</p><p id="pmsg" role="status"></p>
+  <h3>Efecto</h3><div class="chips" id="pefe"></div><p class="note gap2">Hay más efectos en la <a href="#menki">tienda</a>.</p></div>
+  <div data-t="datos"><form id="datos"><label for="dnom">Usuario<input id="dnom" maxlength="14" autocomplete="username" autocapitalize="none" required></label>
+   <label for="dfra">Frase<input id="dfra" maxlength="80" autocomplete="off"></label><label for="dpais">País<select id="dpais" required></select></label>
+   <p class="note">Si cambias tu usuario, entrarás con el nuevo.</p><button class="main" id="dok">Guardar</button></form></div>
+  <div data-t="sonido"><label for="vmus">Música<input type="range" id="vmus" min="0" max="100"></label><label for="vfx">Efectos<input type="range" id="vfx" min="0" max="100"></label></div></div>
+</div></section>
 <aside>
- <div class="two" id="tabs"><button id="trank">Ranking</button><button id="tanun">Anuncios <b id="nuevo"></b></button></div>
+ <div class="two" id="tabs"><button id="trank">Ranking</button><button id="tanun">Anuncios <b id="nuevo"></b></button><button id="tfama">Salón</button></div>
+ <div id="pfama" hidden><h2>Salón de la fama</h2><p class="note">Los ganadores de cada mes, tal como estaban al terminar.</p><ul id="fama"></ul></div>
  <div id="panun" hidden><h2>Premio del mes</h2><p id="prize2"></p><p class="note" id="wins"></p><ul id="news"></ul></div>
  <div id="prank"><h2>Ranking del mes</h2><p id="left"></p><p class="note" id="prize"></p>
  <p id="mine"></p><p class="note" id="champ"></p><div class="list"><ol id="rank"></ol></div></div>
@@ -75,6 +97,8 @@
 </aside>
 <div id="first" hidden role="dialog" aria-label="Instalar"><b>Lleva a Menki en tu pantalla</b><p>Agrega el juego como app a tu celular o escritorio.</p><div><button class="main" id="yes">Agregar</button><button id="later">Ahora no</button></div></div>
 </div>
+<p id="toast" role="status" hidden></p>
+<dialog id="ficha"><div class="quien"><i class="av" id="fav"></i><div><h2 id="fnom"></h2><p id="fpts"></p></div></div><p id="ffra"></p><div class="carta"><canvas id="fmenki" width="400" height="335" role="img" aria-label="Menki de este jugador"></canvas></div><div id="reac" class="chips"></div><p id="rmsg" class="note" role="status"></p><form method="dialog"><button class="main">Cerrar</button></form></dialog>
 <dialog id="how"><h2>Agregar como app</h2><p id="howt"></p><form method="dialog"><button class="main">Entendido</button></form></dialog>
 <div id="arena" hidden>
  <div class="top"><span id="gname"></span><span id="clock"></span><button id="quit">Salir</button></div>
@@ -83,10 +107,5 @@
  <ul id="won" aria-label="Comida ganada en esta partida"></ul>
 </div>
 <script src="config.js"></script>
-<script src="datos.js"></script>
-<script src="cuentas.js"></script>
-<script src="menki.js"></script>
-<script src="mochilas.js"></script>
-<script src="juegos.js"></script>
-<script src="app.js"></script>
+<script src="juego.js?v=10"></script>
 </body></html>

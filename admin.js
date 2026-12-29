@@ -20,6 +20,7 @@ function draw(){
 function list(){const q=$('buscar').value.trim().toLowerCase(),l=D.jugadores.filter(j=>j.nombre.toLowerCase().includes(q)&&(!$('inactivos').checked||j.dias>=7));
  $('cuantas').textContent=`(${D.jugadores.length})`;
  $('lista').replaceChildren(...(l.length?l.map(j=>{const li=mk('li'),d=mk('div');d.append(mk('b',j.nombre+(j.admin?' (administración)':'')),mk('p',`${pais(j.pais)}. ${j.dias<1?'Entró hoy':j.dias==1?'Entró hace 1 día':`Entró hace ${j.dias} días`}`,j.dias>=7?'old':'note'));li.append(d,mk('strong',j.pts+' pts'));
+  if(j.foto){const f=mk('button','Quitar foto');f.type='button';f.onclick=()=>act('admin_quitar_foto',{p_id:j.id},`Se quitó la foto de ${j.nombre}`);li.append(f)}
   if(!j.admin){const b=mk('button','Eliminar');b.type='button';b.onclick=()=>{quien=j;$('quien').textContent=`Se borrará a ${j.nombre} con sus ${j.pts} puntos, que también se restan del crecimiento de Menki. No se puede deshacer.`;$('seguro').showModal()};li.append(b)}return li}):[mk('li','Ninguna cuenta coincide.')]))}
 $('buscar').oninput=$('inactivos').onchange=list;$('no').onclick=()=>$('seguro').close();
 $('si').onclick=()=>{$('seguro').close();act('admin_eliminar',{p_id:quien.id},`Se eliminó la cuenta de ${quien.nombre}`)};
