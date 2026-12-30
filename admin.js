@@ -11,9 +11,10 @@ const gate=()=>{D=null;$('panel').hidden=true;$('out').hidden=true;$('login').hi
 const mk=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const pais=c=>{try{return new Intl.DisplayNames('es',{type:'region'}).of(c)}catch{return c}};
 const set=(i,v)=>{if(document.activeElement!==$(i))$(i).value=v};
+const campos=()=>D.etapas.slice(1).map((_,i)=>i>4&&D.etapas.length<11?i+2:i+1);
 function draw(){
  $('login').hidden=true;$('panel').hidden=false;$('out').hidden=false;
- set('premio',D.premio);set('premiados',D.premiados);for(let i=1;i<10;i++){const e=$('e'+i),hay=i<D.etapas.length;e.disabled=!hay;e.parentNode.hidden=!hay;if(hay)set('e'+i,D.etapas[i])} // las que falten aparecen al ejecutar 05-formas.sql y 06-mundo.sql
+ set('premio',D.premio);set('premiados',D.premiados);{const u=campos();for(let i=1;i<11;i++){const e=$('e'+i),k=u.indexOf(i);e.disabled=k<0;e.parentNode.hidden=k<0;if(k>=0)set('e'+i,D.etapas[k+1])}} // Ciel (la 6) aparece al ejecutar 10-ciel.sql
  evento();
  $('avance').textContent=`El grupo lleva ${D.total} puntos este mes y Menki está en la etapa ${D.etapa+1} de ${D.etapas.length}.`;
  $('anuncios').replaceChildren(...(D.anuncios.length?D.anuncios.map(a=>{const li=mk('li'),d=mk('div'),b=mk('button','Quitar');b.type='button';d.append(mk('b',a.titulo),mk('p',a.texto),mk('p',new Date(a.cuando).toLocaleDateString('es',{day:'numeric',month:'long'}),'note'));b.onclick=()=>act('admin_quitar_anuncio',{p_id:a.id},'Anuncio quitado');li.append(d,b);return li}):[mk('li','No hay anuncios.')]));
@@ -31,7 +32,7 @@ $('buscar').oninput=$('inactivos').onchange=list;$('no').onclick=()=>$('seguro')
 $('si').onclick=()=>{$('seguro').close();act('admin_eliminar',{p_id:quien.id},`Se eliminó la cuenta de ${quien.nombre}`)};
 const on=(id,f)=>$(id).onsubmit=async e=>{e.preventDefault();const b=e.submitter||$(id).querySelector('.main');b.disabled=true;await f();b.disabled=false};
 on('fpremio',()=>act('admin_premio',{p_premio:$('premio').value,p_premiados:+$('premiados').value},'Premio guardado'));
-on('fetapas',()=>act('admin_etapas',{p_etapas:D.etapas.slice(1).map((_,i)=>i+1).map(i=>+$('e'+i).value)},'Puntos guardados'));
+on('fetapas',()=>act('admin_etapas',{p_etapas:campos().map(i=>+$('e'+i).value)},'Puntos guardados'));
 on('fanuncio',async()=>{if(await act('admin_anunciar',{p_titulo:$('titulo').value,p_texto:$('texto').value},'Anuncio enviado'))$('titulo').value=$('texto').value=''});
 on('fevento',()=>act('admin_evento',{p_jefe:$('evjefe').value,p_desde:new Date($('evdesde').value).toISOString()},'Jefe guardado. Ya sale en Anuncios'));
 $('evquitar').onclick=()=>act('admin_quitar_evento',{},'Evento quitado');
