@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Alimenta a Menki</title>
-<meta name="claude:search" content="Juego de prueba donde un grupo de amigos alimenta a una sola criatura compartida, un zorrito azul con orejas de alas que crece en cinco etapas. Cada jugador crea su usuario, gana comida en nueve minijuegos, junta monedas para activar artefactos, comprar mochilas animadas y vestir a su propio Menki, personaliza su perfil, lee anuncios y compite en un ranking mensual con jugadores simulados. Mascota virtual tipo tamagotchi en tonos durazno e índigo.">
+<meta name="claude:search" content="Juego de prueba donde un grupo de amigos alimenta a una sola criatura compartida, un zorrito azul con orejas de alas que crece en diez etapas. Cada jugador crea su usuario, gana comida en doce minijuegos, duelos en línea con liga y un jefe de fin de mes, junta logros, cultiva su granja, junta monedas para activar artefactos, comprar mochilas animadas y vestir a su propio Menki, personaliza su perfil, lee anuncios y compite en un ranking mensual con jugadores simulados. Mascota virtual tipo tamagotchi en tonos durazno e índigo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#29235a">
 <meta name="apple-mobile-web-app-title" content="Menki">
@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
-<link rel="stylesheet" href="estilo.css?v=10">
+<link rel="stylesheet" href="estilo.css?v=15">
 </head><body data-v="menki">
 <p id="offline" hidden role="status">Sin conexión. Reintentando...</p>
 <div id="auth" hidden><form id="form">
@@ -19,28 +19,31 @@
  <label for="nick">Usuario<input id="nick" name="username" maxlength="14" autocomplete="username" autocapitalize="none" required></label>
  <label for="pass">Contraseña<input id="pass" name="password" type="password" maxlength="64" required></label>
  <label for="pais" id="paisl">País<select id="pais" name="country" autocomplete="country"></select></label>
- <p id="err" role="alert"></p>
+ <button type="button" id="invitado" hidden>Jugar sin cuenta</button><p id="err" role="alert"></p>
  <button class="main" id="send"></button>
  <p class="note" id="mode">Tu sesión queda guardada en este navegador. </p>
 </form></div>
 <div id="app" hidden>
 <header><h1>Alimenta a Menki</h1>
- <nav aria-label="Secciones"><a href="#menki">Menki</a><a href="#juegos">Juegos</a><a href="#perfil">Perfil</a><a class="r" href="#ranking">Ranking</a></nav>
+ <nav aria-label="Secciones"><a href="#menki">Menki</a><a href="#juegos">Juegos</a><a href="#tienda">Tienda</a><a href="#perfil">Perfil</a><a class="r" href="#ranking">Ranking</a></nav>
+ <a id="adm" href="admin.html" hidden>Admin</a>
  <button id="snd"></button>
+ <button id="aj"></button>
  <button id="inst">Instalar app</button></header>
 <section id="play" class="v">
  <div id="scene">
   <svg viewBox="0 0 900 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-   <defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ffb38f"/><stop offset=".75" stop-color="#ffe6bd"/></linearGradient></defs>
-   <path fill="url(#g)" d="M0 0h900v700H0z"/><circle cx="450" cy="330" r="215" fill="#fff1cf"/>
-   <g fill="#fff6e6"><path d="M60 210q8-34 46-28 22-40 62-14 44-6 44 42z"/><path d="M690 150q8-30 42-24 22-36 58-10 42-4 40 34z"/><path d="M730 330q6-20 30-16 16-26 42-8 28-2 28 24z"/></g>
-   <path fill="#f7ab8d" d="M0 500q60-150 120-60 50-190 130-20 60-60 120 60 130 50 260-10 50-130 110-30 60-160 160 40V700H0z"/>
-   <path fill="#e98573" d="M0 560q160-110 330-30t330-10 240-10V700H0z"/>
-   <path fill="#c9606a" d="M0 612q220-60 450-34t450-6V700H0z"/><path fill="#b44e62" d="M0 662q300-34 900-6V700H0z"/>
-   <g fill="#8d3a5b"><path d="M70 640q-30-60-6-110 26 50 6 110zM70 640q0-60 50-86 4 54-50 86zM70 640q-10-40-58-50 8 42 58 50z"/><path d="M838 636q-30-60-6-110 26 50 6 110zM838 636q0-60 50-86 4 54-50 86zM838 636q-10-40-58-50 8 42 58 50z"/></g>
+   <defs><linearGradient id="g" x2="0" y2="1"><stop class="c1" stop-color="#ffb38f"/><stop class="c2" offset=".75" stop-color="#ffe6bd"/></linearGradient></defs>
+   <path fill="url(#g)" d="M0 0h900v700H0z"/><circle class="so" cx="450" cy="330" r="215" fill="#fff1cf"/>
+   <g class="nu" fill="#fff6e6"><path d="M60 210q8-34 46-28 22-40 62-14 44-6 44 42z"/><path d="M690 150q8-30 42-24 22-36 58-10 42-4 40 34z"/><path d="M730 330q6-20 30-16 16-26 42-8 28-2 28 24z"/></g>
+   <path class="m1" fill="#f7ab8d" d="M0 500q60-150 120-60 50-190 130-20 60-60 120 60 130 50 260-10 50-130 110-30 60-160 160 40V700H0z"/>
+   <path class="m2" fill="#e98573" d="M0 560q160-110 330-30t330-10 240-10V700H0z"/>
+   <path class="m3" fill="#c9606a" d="M0 612q220-60 450-34t450-6V700H0z"/><path class="m4" fill="#b44e62" d="M0 662q300-34 900-6V700H0z"/>
+   <g class="pl" fill="#8d3a5b"><path d="M70 640q-30-60-6-110 26 50 6 110zM70 640q0-60 50-86 4 54-50 86zM70 640q-10-40-58-50 8 42 58 50z"/><path d="M838 636q-30-60-6-110 26 50 6 110zM838 636q0-60 50-86 4 54-50 86zM838 636q-10-40-58-50 8 42 58 50z"/></g>
   </svg>
   <canvas id="cv" role="img" aria-label="Menki, la criatura del grupo, animada"></canvas>
   <div class="hud"><p id="stage"></p><div class="bars"><div><p><span>Crecimiento</span><span id="xt"></span></p><div class="bar"><i id="xb"></i></div></div><div><p><span>Hambre</span><span id="ht"></span></p><div class="bar"><i id="hb"></i></div></div></div></div>
+  <p id="estado" hidden></p>
   <div id="evo" hidden><h2>¡Menki evolucionó mientras no estabas!</h2><p id="evot"></p><button class="main" id="evob">Ver la evolución</button></div>
   <div id="say" role="status"></div>
  </div>
@@ -54,58 +57,79 @@
   <div id="racha"><div class="row"><div><b id="rtxt"></b><p class="note" id="rnota"></p></div><button id="rbtn" class="main"></button></div><ol id="rdias"></ol></div>
   <h2 class="gap">Artefactos</h2><p class="note">Cada comida que das te deja monedas. Úsalas para alimentar más rápido por un rato.</p>
   <div id="arts"></div>
-  <h2 class="gap">Tienda</h2><p class="note">Se compra una vez y es tuyo para siempre, aunque cambie el mes. Vístelo todo en tu <a href="#perfil">perfil</a>.</p>
-  <div class="two gap2" id="tshop"></div>
-  <ul id="packs" class="tienda"></ul>
-  <div id="ropas" hidden><div class="chips" id="tipos"></div><ul id="ropa" class="tienda"></ul></div>
  </div>
  <details id="lab"><summary>Panel de prueba</summary>
   <p class="note">Solo para esta demo: los demás jugadores son simulados y el tiempo va acelerado.</p>
   <div class="set" id="stages"><span>Ver etapa</span></div>
   <div class="set" id="fps"><span>Animación</span></div>
-  <div class="set"><span>Acciones</span><button id="hungry">Darle hambre</button><button id="nap">Dormirlo</button><button id="gift">Regalar comida</button><button id="rich">Regalar monedas</button><button id="away">Evolucionó sin mí</button><button id="reset">Reiniciar</button></div>
+  <div class="set"><span>Acciones</span><button id="hungry">Darle hambre</button><button id="full">Llenarlo</button><button id="nap">Dormirlo</button><button id="gift">Regalar comida</button><button id="rich">Regalar monedas</button><button id="dark">Menki Oscuro</button><button id="gold">Menki Dorado</button><button id="grow">Madurar cultivos</button><button id="jotro">Cambiar jefe</button><button id="jabre">Abrir la puerta del jefe</button><button id="adme">Ser administrador</button><button id="prem">Dar premios especiales</button><button id="away">Evolucionó sin mí</button><button id="reset">Reiniciar</button></div>
  </details>
+</section>
+<section id="shop" class="v">
+ <div class="row"><h2>Tienda</h2><p class="purse"><span class="coin"></span><b class="coins"></b> monedas</p></div>
+ <div class="chips" id="tshop"></div>
+ <div id="semis"><p class="note gap2">Siémbralas en la granja de tu <a href="#perfil">perfil</a>. Cada semilla da de 2 a 5 comidas y tarda aunque cierres el juego.</p><ul id="semi" class="tienda"></ul></div>
+ <ul id="packs" class="tienda" hidden></ul>
+ <div id="ropas" hidden><p class="note gap2">Se compra una vez y es tuyo para siempre, aunque cambie el mes. Los colores vivos también cambian el tema de tu <a href="#perfil">perfil</a>.</p><div class="chips" id="tipos"></div><ul id="ropa" class="tienda"></ul></div>
 </section>
 <section id="zone" class="v">
  <h2>Zona de juegos</h2><p class="note">Lo que ganas entra directo a tu mochila. <span id="plays"></span></p>
+ <h2 class="gap">Duelos en línea</h2><p class="note">Reta a tus amigos y sube en la <a href="#ranking" id="irliga">liga</a>. Si no hay nadie, juegan bots.</p><p id="miliga"></p><div class="chips" id="nivel"></div>
+ <div id="vs"></div>
+ <h2>Minijuegos</h2>
  <div id="games"></div>
  <h2>Qué tan rara es cada comida</h2><p class="note">Los demás juegos dan mejor comida que la lluvia.</p>
  <table><thead><tr><th>Comida</th><th>Gratis</th><th>Lluvia</th><th>Otros juegos</th></tr></thead><tbody id="odds"></tbody></table>
 </section>
 <section id="perfil" class="v"><div class="pf">
- <div><div class="quien"><i class="av" id="pav"></i><div><h2 id="pnom"></h2><p id="pfra" class="note"></p></div></div><div class="carta"><canvas id="mio" width="560" height="490" role="img" aria-label="Tu Menki con la ropa y la mochila que elegiste"></canvas></div></div>
+ <div><div class="quien"><i class="av" id="pav"></i><div><h2 id="pnom"></h2><p id="ptit" class="titulo"></p><p id="pfra" class="note"></p><div class="insi" id="pinsi"></div></div></div><div class="carta"><canvas id="mio" width="560" height="490" role="img" aria-label="Tu Menki con la ropa y la mochila que elegiste"></canvas></div></div>
  <div><div class="chips" id="ptabs"></div>
+  <div data-t="granja"><div id="mihuerto"></div></div>
   <div data-t="ropa"><p class="note gap2">Este Menki es solo tuyo y no se reinicia cada mes.</p>
-  <p id="sinropa">Todavía no tienes ropa. Cómprala con tus monedas en la <a href="#menki">tienda</a>.</p><ul id="puesta" class="tienda"></ul></div>
+  <p id="sinropa">Todavía no tienes ropa. Cómprala con tus monedas en la <a href="#tienda">tienda</a>.</p><ul id="puesta" class="tienda"></ul></div>
+  <div data-t="logros"><p id="lres"></p><p class="note">Toca un logro ganado para ponerlo o quitarlo de tu perfil. Caben 3.</p><ul id="logros"></ul></div>
   <div data-t="foto"><h3>Qué mostrar</h3><div class="chips" id="ptipo"></div>
   <input type="file" id="pfile" accept="image/*,video/*" hidden aria-label="Elegir foto, GIF o video"><button id="psub" type="button">Subir foto, GIF o video</button>
   <p class="note">De los videos se usan los primeros 4 segundos, sin sonido. La ve todo el que juega.</p><p id="pmsg" role="status"></p>
-  <h3>Efecto</h3><div class="chips" id="pefe"></div><p class="note gap2">Hay más efectos en la <a href="#menki">tienda</a>.</p></div>
+  <h3>Efecto</h3><div class="chips" id="pefe"></div><p class="note gap2">Hay más efectos en la <a href="#tienda">tienda</a>.</p></div>
   <div data-t="datos"><form id="datos"><label for="dnom">Usuario<input id="dnom" maxlength="14" autocomplete="username" autocapitalize="none" required></label>
    <label for="dfra">Frase<input id="dfra" maxlength="80" autocomplete="off"></label><label for="dpais">País<select id="dpais" required></select></label>
    <p class="note">Si cambias tu usuario, entrarás con el nuevo.</p><button class="main" id="dok">Guardar</button></form></div>
-  <div data-t="sonido"><label for="vmus">Música<input type="range" id="vmus" min="0" max="100"></label><label for="vfx">Efectos<input type="range" id="vfx" min="0" max="100"></label></div></div>
+  <div data-t="sonido"><label for="vmus">Música<input type="range" id="vmus" min="0" max="100"></label><label for="vfx">Efectos<input type="range" id="vfx" min="0" max="100"></label><button type="button" id="aj3"></button></div></div>
 </div></section>
 <aside>
- <div class="two" id="tabs"><button id="trank">Ranking</button><button id="tanun">Anuncios <b id="nuevo"></b></button><button id="tfama">Salón</button></div>
- <div id="pfama" hidden><h2>Salón de la fama</h2><p class="note">Los ganadores de cada mes, tal como estaban al terminar.</p><ul id="fama"></ul></div>
- <div id="panun" hidden><h2>Premio del mes</h2><p id="prize2"></p><p class="note" id="wins"></p><ul id="news"></ul></div>
+ <div class="two" id="tabs"><button id="trank">Ranking</button><button id="tliga">Liga</button><button id="tanun">Anuncios <b id="nuevo"></b></button><button id="tfama">Salón</button></div>
+ <div id="pliga" hidden><h2>Liga de duelos</h2><p class="note">Ganas copas en los duelos y la tabla empieza de cero cada mes.</p><ol id="liga"></ol><h2>Récords del grupo</h2><ul id="recs"></ul></div>
+ <div id="pfama" hidden><h2>Lo mejor del mes</h2><ul id="resu"></ul><h2 id="resut">El mes pasado</h2><ul id="resup"></ul><h2>Salón de la fama</h2><p class="note">Los ganadores de cada mes, tal como estaban al terminar.</p><ul id="fama"></ul></div>
+ <div id="panun" hidden><div id="evento" hidden></div><h2>Premio del mes</h2><p id="prize2"></p><p class="note" id="wins"></p><ul id="news"></ul></div>
  <div id="prank"><h2>Ranking del mes</h2><p id="left"></p><p class="note" id="prize"></p>
  <p id="mine"></p><p class="note" id="champ"></p><div class="list"><ol id="rank"></ol></div></div>
  <h2>Últimas comidas</h2><ul id="log"><li>Todavía nadie le ha dado de comer.</li></ul>
- <div class="row"><p>Jugando como <b id="user"></b></p><a id="adm" href="admin.html" hidden>Administrar</a><button id="out">Cerrar sesión</button></div>
+ <div class="row"><p>Jugando como <b id="user"></b></p><button id="out">Cerrar sesión</button></div>
 </aside>
 <div id="first" hidden role="dialog" aria-label="Instalar"><b>Lleva a Menki en tu pantalla</b><p>Agrega el juego como app a tu celular o escritorio.</p><div><button class="main" id="yes">Agregar</button><button id="later">Ahora no</button></div></div>
 </div>
-<p id="toast" role="status" hidden></p>
-<dialog id="ficha"><div class="quien"><i class="av" id="fav"></i><div><h2 id="fnom"></h2><p id="fpts"></p></div></div><p id="ffra"></p><div class="carta"><canvas id="fmenki" width="400" height="335" role="img" aria-label="Menki de este jugador"></canvas></div><div id="reac" class="chips"></div><p id="rmsg" class="note" role="status"></p><form method="dialog"><button class="main">Cerrar</button></form></dialog>
+<p id="toast" role="status" hidden></p><div id="logro" role="status" hidden></div><button type="button" id="avj" hidden><b id="avt" role="status"></b><small id="avs"></small></button>
+<div id="regalo" role="alertdialog" aria-labelledby="regt" hidden><i></i><div><b id="regt">¡Regalo por entrar!</b><p>El color Aurora boreal ya es tuyo.</p><div class="two"><button class="main" id="regsi">Ponérmelo</button><button id="regno">Después</button></div></div></div>
+<div id="reto" role="alertdialog" aria-labelledby="retot" hidden><p id="retot"></p><div class="two"><button class="main" id="retosi">Aceptar</button><button id="retono">Ahora no</button></div></div>
+<dialog id="sala"><h2 id="salat"></h2><p class="note" id="salad"></p><div id="salae"></div><p id="salam" role="status"></p><div id="salac"></div><button class="main" id="salab">Jugar ya con bots</button><button id="salax">Salir</button></dialog>
+<dialog id="ficha"><form method="dialog" class="equis"><button aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button></form><div class="quien"><i class="av" id="fav"></i><div><h2 id="fnom"></h2><p id="ftit" class="titulo"></p><p id="fpts"></p></div></div><p id="ffra"></p><div class="insi" id="finsi"></div><div class="carta"><canvas id="fmenki" width="400" height="335" role="img" aria-label="Menki de este jugador"></canvas></div><div id="reac" class="chips"></div><p id="rmsg" class="note" role="status"></p><div id="suhuerto"></div></dialog>
+<dialog id="jefe"><h2 id="jnom"></h2><p class="note" id="jdes"></p><canvas id="jcv" width="720" height="440" role="img" aria-label="El monstruo de fin de mes"></canvas><div id="jmon" class="chips" hidden></div><h3>Elige tu clase</h3><div id="jcla"></div><p id="jclad" class="note"></p><h3>En la puerta</h3><ul id="jgen"></ul><p id="jmsg" role="status"></p><button class="main" id="jini"></button><button id="jsal">Salir</button></dialog>
+<dialog id="ajustes"><h2>Ajustes</h2><p id="ajnota" class="note"></p>
+ <h3>Botones de los juegos</h3><p class="note">Muévelos a donde alcance tu dedo. El teléfono parado y acostado se guardan aparte.</p><div id="ajmov" class="chips"></div>
+ <label for="ajtam">Tamaño<input type="range" id="ajtam" min="70" max="150" step="5"></label><label for="ajopa">Qué tanto se ven<input type="range" id="ajopa" min="25" max="100" step="5"></label>
+ <label class="ch"><input type="checkbox" data-a="zurdo">Modo zurdo: cambia los botones de lado</label><label class="ch"><input type="checkbox" data-a="fija">Palanca fija en duelos y jefe</label>
+ <h3>Pantalla</h3><label class="ch" id="ajacol"><input type="checkbox" data-a="acostar">Acostar la jungla, los duelos y el jefe sin girar el teléfono</label><label class="ch" id="ajcompl"><input type="checkbox" data-a="completa">Pantalla completa al jugar</label><label class="ch"><input type="checkbox" data-a="sacude">Temblor de pantalla contra el jefe</label><label class="ch" id="ajvibl"><input type="checkbox" data-a="vibra">Vibrar con los golpes</label>
+ <p class="ajp">Tamaño de las letras</p><div id="ajtx" class="chips"></div>
+ <h3>Sonido</h3><label for="ajm">Música<input type="range" id="ajm" min="0" max="100"></label><label for="ajs">Efectos<input type="range" id="ajs" min="0" max="100"></label>
+ <form method="dialog"><button type="button" id="ajre">Volver a lo normal</button><button class="main">Listo</button></form></dialog>
 <dialog id="how"><h2>Agregar como app</h2><p id="howt"></p><form method="dialog"><button class="main">Entendido</button></form></dialog>
 <div id="arena" hidden>
- <div class="top"><span id="gname"></span><span id="clock"></span><button id="quit">Salir</button></div>
+ <div class="top"><span id="gname"></span><span id="clock"></span><button id="aj2"></button><button id="quit">Salir</button></div>
  <div class="pit"><canvas id="gcv" aria-label="Minijuego"></canvas><div id="board" hidden></div>
-  <div id="card" hidden><div><h2 id="ch"></h2><p id="ct"></p><button class="main" id="go"></button></div></div></div>
+  <div id="card" hidden><div><canvas id="cmenki" width="260" height="240" aria-hidden="true"></canvas><h2 id="ch"></h2><p id="ct"></p><p id="cx" role="status"></p><button class="main" id="go"></button><button id="go2" hidden></button></div></div><button type="button" id="gira"><b>Acostar la pantalla</b><span>La jungla se juega mejor así, y no tienes que girar el teléfono</span></button><div id="edbar" hidden><p id="edt"></p><div><button type="button" id="edmen" aria-label="Botones más pequeños">−</button><span>Tamaño</span><button type="button" id="edmas" aria-label="Botones más grandes">+</button><button type="button" id="edre">Restablecer</button><button type="button" class="main" id="edok">Listo</button></div></div></div>
  <ul id="won" aria-label="Comida ganada en esta partida"></ul>
 </div>
 <script src="config.js"></script>
-<script src="juego.js?v=10"></script>
+<script src="juego.js?v=15"></script>
 </body></html>

@@ -13,10 +13,15 @@ const pais=c=>{try{return new Intl.DisplayNames('es',{type:'region'}).of(c)}catc
 const set=(i,v)=>{if(document.activeElement!==$(i))$(i).value=v};
 function draw(){
  $('login').hidden=true;$('panel').hidden=false;$('out').hidden=false;
- set('premio',D.premio);set('premiados',D.premiados);for(let i=1;i<5;i++)set('e'+i,D.etapas[i]);
- $('avance').textContent=`El grupo lleva ${D.total} puntos este mes y Menki está en la etapa ${D.etapa+1} de 5.`;
+ set('premio',D.premio);set('premiados',D.premiados);for(let i=1;i<10;i++){const e=$('e'+i),hay=i<D.etapas.length;e.disabled=!hay;e.parentNode.hidden=!hay;if(hay)set('e'+i,D.etapas[i])} // las que falten aparecen al ejecutar 05-formas.sql y 06-mundo.sql
+ evento();
+ $('avance').textContent=`El grupo lleva ${D.total} puntos este mes y Menki está en la etapa ${D.etapa+1} de ${D.etapas.length}.`;
  $('anuncios').replaceChildren(...(D.anuncios.length?D.anuncios.map(a=>{const li=mk('li'),d=mk('div'),b=mk('button','Quitar');b.type='button';d.append(mk('b',a.titulo),mk('p',a.texto),mk('p',new Date(a.cuando).toLocaleDateString('es',{day:'numeric',month:'long'}),'note'));b.onclick=()=>act('admin_quitar_anuncio',{p_id:a.id},'Anuncio quitado');li.append(d,b);return li}):[mk('li','No hay anuncios.')]));
  list()}
+/* fecha en la hora de este equipo, como la pide el campo */
+const local=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);let evK=null;
+function evento(){const e=D.evento,k=JSON.stringify(e||null);$('fevento').hidden=!('evento'in D);$('evquitar').hidden=!e||e.ganado;$('evestado').textContent=!e?'Todavía no has elegido el jefe de este mes.':e.ganado?'Ya lo vencieron. Si guardas otro, será un evento nuevo.':`${$('evjefe').querySelector(`[value=${e.jefe}]`).textContent.split(',')[0]} ${new Date(e.desde)>new Date()?'llega':'está abierto desde'} el ${new Date(e.desde).toLocaleString('es',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}.`;
+ if(evK===k)return;evK=k;const u=new Date();$('evjefe').value=e?.jefe||'risas';$('evdesde').value=local(e?new Date(e.desde):new Date(u.getFullYear(),u.getMonth()+1,0,20,0))}
 function list(){const q=$('buscar').value.trim().toLowerCase(),l=D.jugadores.filter(j=>j.nombre.toLowerCase().includes(q)&&(!$('inactivos').checked||j.dias>=7));
  $('cuantas').textContent=`(${D.jugadores.length})`;
  $('lista').replaceChildren(...(l.length?l.map(j=>{const li=mk('li'),d=mk('div');d.append(mk('b',j.nombre+(j.admin?' (administración)':'')),mk('p',`${pais(j.pais)}. ${j.dias<1?'Entró hoy':j.dias==1?'Entró hace 1 día':`Entró hace ${j.dias} días`}`,j.dias>=7?'old':'note'));li.append(d,mk('strong',j.pts+' pts'));
@@ -26,8 +31,10 @@ $('buscar').oninput=$('inactivos').onchange=list;$('no').onclick=()=>$('seguro')
 $('si').onclick=()=>{$('seguro').close();act('admin_eliminar',{p_id:quien.id},`Se eliminó la cuenta de ${quien.nombre}`)};
 const on=(id,f)=>$(id).onsubmit=async e=>{e.preventDefault();const b=e.submitter||$(id).querySelector('.main');b.disabled=true;await f();b.disabled=false};
 on('fpremio',()=>act('admin_premio',{p_premio:$('premio').value,p_premiados:+$('premiados').value},'Premio guardado'));
-on('fetapas',()=>act('admin_etapas',{p_etapas:[1,2,3,4].map(i=>+$('e'+i).value)},'Puntos guardados'));
+on('fetapas',()=>act('admin_etapas',{p_etapas:D.etapas.slice(1).map((_,i)=>i+1).map(i=>+$('e'+i).value)},'Puntos guardados'));
 on('fanuncio',async()=>{if(await act('admin_anunciar',{p_titulo:$('titulo').value,p_texto:$('texto').value},'Anuncio enviado'))$('titulo').value=$('texto').value=''});
+on('fevento',()=>act('admin_evento',{p_jefe:$('evjefe').value,p_desde:new Date($('evdesde').value).toISOString()},'Jefe guardado. Ya sale en Anuncios'));
+$('evquitar').onclick=()=>act('admin_quitar_evento',{},'Evento quitado');
 on('login',async()=>{try{const r=await rpc('entrar',{p_nombre:$('nick').value,p_clave:$('pass').value});if(r.error)return msg(r.error);token=r.token;$('pass').value='';if(await act('admin_estado'))try{localStorage.setItem('menki-token',token)}catch{}}catch(e){msg(e instanceof TypeError?'Sin conexión. Revisa tu internet.':e.message)}});
 $('out').onclick=()=>{token=null;gate()}; // sale del panel; la sesión del juego sigue abierta
 if(!SUPABASE_URL)msg('Falta configurar Supabase en js/config.js.');else if(token)act('admin_estado');else gate();

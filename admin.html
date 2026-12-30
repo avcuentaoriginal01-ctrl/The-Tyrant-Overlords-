@@ -27,8 +27,13 @@
   <label for="texto">Mensaje<textarea id="texto" maxlength="500" rows="3"></textarea></label>
   <button class="main">Enviar a todos</button>
   <h3>Anuncios activos</h3><ul id="anuncios"></ul></form>
+ <form id="fevento"><h2>Jefe de fin de mes</h2><p class="note" id="evestado"></p>
+  <label for="evjefe">Monstruo<select id="evjefe"><option value="risas">Don Risas, el payaso del circo siniestro</option><option value="hueso">Huesón, el rey esqueleto</option><option value="ceniza">Vorax, el dragón del volcán</option><option value="abismo">Krakón, el kraken del abismo</option><option value="vacio">El Vacío, el ojo eterno</option></select></label>
+  <label for="evdesde">Cuándo se abre la puerta<input id="evdesde" type="datetime-local" required></label>
+  <p class="note">Queda abierta 2 días. Se necesitan 3 jugadores conectados a la vez. Todos lo verán en Anuncios con su cuenta regresiva. Tú puedes probarlo antes a solas: entra al juego, abre Ranking, luego Anuncios, y toca “Practicar a solas”.</p>
+  <button class="main">Guardar jefe</button><button type="button" id="evquitar">Quitar evento</button></form>
  <form id="fetapas"><h2>Puntos para evolucionar</h2><p class="note" id="avance"></p>
-  <div class="cuatro"><label for="e1">Cría<input id="e1" type="number" min="1" required></label><label for="e2">Joven<input id="e2" type="number" min="1" required></label><label for="e3">Menki<input id="e3" type="number" min="1" required></label><label for="e4">Ancestral<input id="e4" type="number" min="1" required></label></div>
+  <div class="cuatro"><label for="e1">Cría<input id="e1" type="number" min="1" required></label><label for="e2">Joven<input id="e2" type="number" min="1" required></label><label for="e3">Menki<input id="e3" type="number" min="1" required></label><label for="e4">Ancestral<input id="e4" type="number" min="1" required></label><label for="e5">Súper Saiyajin<input id="e5" type="number" min="1" required></label><label for="e6">Galáctica<input id="e6" type="number" min="1" required></label><label for="e7">GkHellsing<input id="e7" type="number" min="1" required></label><label for="e8">TTO<input id="e8" type="number" min="1" required></label><label for="e9">Titán Primordial<input id="e9" type="number" min="1" required></label></div>
   <button class="main">Guardar puntos</button></form>
  <section id="cuentas"><h2>Cuentas <span id="cuantas"></span></h2>
   <label for="buscar">Buscar<input id="buscar" type="search" autocomplete="off"></label>
