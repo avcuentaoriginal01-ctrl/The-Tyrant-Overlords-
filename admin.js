@@ -10,7 +10,11 @@ async function act(fn,a,ok){try{const r=await rpc(fn,{p_token:token,...a});if(r.
 const gate=()=>{D=null;$('panel').hidden=true;$('out').hidden=true;$('login').hidden=false};
 const mk=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const pais=c=>{try{return new Intl.DisplayNames('es',{type:'region'}).of(c)}catch{return c}};
-const set=(i,v)=>{if(document.activeElement!==$(i))$(i).value=v};
+/* lo que se está escribiendo no se toca hasta guardarlo, aunque la página se actualice sola */
+const sucio=new Set(),ETA=i=>/^e\d+$/.test(i),PRE=i=>i=='premio'||i=='premiados';
+const set=(i,v)=>{if(document.activeElement!==$(i)&&!sucio.has(i))$(i).value=v},barra=()=>$('barra').hidden=!sucio.size,limpia=f=>{for(const i of[...sucio])if(f(i))sucio.delete(i);barra()};
+addEventListener('input',e=>{const i=e.target.id;if(ETA(i)||PRE(i)){sucio.add(i);barra();if(ETA(i))marcaMal()}});
+function marcaMal(){let a=0,mal=null;for(const i of campos()){const e=$('e'+i),v=+e.value,m=!(v>a);e.classList.toggle('mal',m);if(m&&!mal)mal=e;a=Math.max(a,v)}return mal}
 const campos=()=>D.etapas.slice(1).map((_,i)=>i>4&&D.etapas.length<11?i+2:i+1);
 function draw(){
  $('login').hidden=true;$('panel').hidden=false;$('out').hidden=false;
@@ -30,11 +34,14 @@ function list(){const q=$('buscar').value.trim().toLowerCase(),l=D.jugadores.fil
   if(!j.admin){const b=mk('button','Eliminar');b.type='button';b.onclick=()=>{quien=j;$('quien').textContent=`Se borrará a ${j.nombre} con sus ${j.pts} puntos, que también se restan del crecimiento de Menki. No se puede deshacer.`;$('seguro').showModal()};li.append(b)}return li}):[mk('li','Ninguna cuenta coincide.')]))}
 $('buscar').oninput=$('inactivos').onchange=list;$('no').onclick=()=>$('seguro').close();
 $('si').onclick=()=>{$('seguro').close();act('admin_eliminar',{p_id:quien.id},`Se eliminó la cuenta de ${quien.nombre}`)};
-const on=(id,f)=>$(id).onsubmit=async e=>{e.preventDefault();const b=e.submitter||$(id).querySelector('.main');b.disabled=true;await f();b.disabled=false};
-on('fpremio',()=>act('admin_premio',{p_premio:$('premio').value,p_premiados:+$('premiados').value},'Premio guardado'));
-on('fetapas',()=>act('admin_etapas',{p_etapas:campos().map(i=>+$('e'+i).value)},'Puntos guardados'));
+const on=(id,f)=>$(id).onsubmit=async e=>{e.preventDefault();const b=e.submitter||$(id).querySelector('.main');if(b)b.disabled=true;await f();if(b)b.disabled=false};
+const guardaPremio=async()=>{const v=[$('premio').value,$('premiados').value];if(!await act('admin_premio',{p_premio:v[0],p_premiados:+v[1]},'Premio guardado'))return false;if($('premio').value==v[0]&&$('premiados').value==v[1])limpia(PRE);return true};on('fpremio',guardaPremio);
+const guardaEtapas=async()=>{const m=marcaMal();if(m){m.focus();msg('Cada etapa debe pedir más puntos que la anterior.');return false}const v=campos().map(i=>+$('e'+i).value);if(!await act('admin_etapas',{p_etapas:v},'Puntos guardados'))return false;if(campos().every((i,k)=>+$('e'+i).value==v[k]))limpia(ETA);return true};on('fetapas',guardaEtapas);
+$('todo').onclick=async()=>{const b=$('todo'),s=[...sucio];b.disabled=true;let ok=true;if(s.some(PRE))ok=($('fpremio').reportValidity()&&await guardaPremio())&&ok;if(ok&&s.some(ETA))ok=($('fetapas').reportValidity()&&await guardaEtapas())&&ok;if(ok)msg('Todo quedó guardado');b.disabled=false};
+$('nada').onclick=()=>{sucio.clear();document.activeElement?.blur();draw();marcaMal();barra()};
+addEventListener('beforeunload',e=>{if(sucio.size)e.preventDefault()});
 on('fanuncio',async()=>{if(await act('admin_anunciar',{p_titulo:$('titulo').value,p_texto:$('texto').value},'Anuncio enviado'))$('titulo').value=$('texto').value=''});
-on('fevento',()=>act('admin_evento',{p_jefe:$('evjefe').value,p_desde:new Date($('evdesde').value).toISOString()},'Jefe guardado. Ya sale en Anuncios'));
+on('fevento',()=>act('admin_evento',{p_jefe:$('evjefe').value,p_desde:new Date($('evdesde').value).toISOString()},'Jefe guardado. Ya sale en Eventos'));
 $('evquitar').onclick=()=>act('admin_quitar_evento',{},'Evento quitado');
 on('login',async()=>{try{const r=await rpc('entrar',{p_nombre:$('nick').value,p_clave:$('pass').value});if(r.error)return msg(r.error);token=r.token;$('pass').value='';if(await act('admin_estado'))try{localStorage.setItem('menki-token',token)}catch{}}catch(e){msg(e instanceof TypeError?'Sin conexión. Revisa tu internet.':e.message)}});
 $('out').onclick=()=>{token=null;gate()}; // sale del panel; la sesión del juego sigue abierta

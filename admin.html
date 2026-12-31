@@ -20,8 +20,7 @@
 <div id="panel" hidden>
  <form id="fpremio"><h2>Premio del mes</h2>
   <label for="premio">Premio<input id="premio" maxlength="200" placeholder="Por ejemplo: una pizza familiar"></label>
-  <label for="premiados">Cuántos ganan<input id="premiados" type="number" min="1" max="100" required></label>
-  <button class="main">Guardar premio</button></form>
+  <label for="premiados">Cuántos ganan<input id="premiados" type="number" min="1" max="100" required></label></form>
  <form id="fanuncio"><h2>Nuevo anuncio</h2>
   <label for="titulo">Título<input id="titulo" maxlength="60" required></label>
   <label for="texto">Mensaje<textarea id="texto" maxlength="500" rows="3"></textarea></label>
@@ -30,16 +29,17 @@
  <form id="fevento"><h2>Jefe de fin de mes</h2><p class="note" id="evestado"></p>
   <label for="evjefe">Monstruo<select id="evjefe"><option value="risas">Don Risas, el payaso del circo siniestro</option><option value="hueso">Huesón, el rey esqueleto</option><option value="ceniza">Vorax, el dragón del volcán</option><option value="abismo">Krakón, el kraken del abismo</option><option value="vacio">El Vacío, el ojo eterno</option></select></label>
   <label for="evdesde">Cuándo se abre la puerta<input id="evdesde" type="datetime-local" required></label>
-  <p class="note">Queda abierta 2 días. Se necesitan 3 jugadores conectados a la vez. Todos lo verán en Anuncios con su cuenta regresiva. Tú puedes probarlo antes a solas: entra al juego, abre Ranking, luego Anuncios, y toca “Practicar a solas”.</p>
+  <p class="note">Queda abierta 2 días. Se necesitan 3 jugadores conectados a la vez. Todos lo verán en Eventos con su cuenta regresiva. Tú puedes probarlo antes a solas: entra al juego, abre Ranking, luego Eventos, y toca “Practicar a solas”.</p>
   <button class="main">Guardar jefe</button><button type="button" id="evquitar">Quitar evento</button></form>
  <form id="fetapas"><h2>Puntos para evolucionar</h2><p class="note" id="avance"></p>
-  <div class="cuatro"><label for="e1">Cría<input id="e1" type="number" min="1" required></label><label for="e2">Joven<input id="e2" type="number" min="1" required></label><label for="e3">Menki<input id="e3" type="number" min="1" required></label><label for="e4">Ancestral<input id="e4" type="number" min="1" required></label><label for="e5">Súper Saiyajin<input id="e5" type="number" min="1" required></label><label for="e6">Ciel<input id="e6" type="number" min="1" required></label><label for="e7">Galáctica<input id="e7" type="number" min="1" required></label><label for="e8">GkHellsing<input id="e8" type="number" min="1" required></label><label for="e9">TTO<input id="e9" type="number" min="1" required></label><label for="e10">Titán Primordial<input id="e10" type="number" min="1" required></label></div>
-  <button class="main">Guardar puntos</button></form>
+  <p class="note">Escribe todos los que quieras y toca “Guardar todo” una sola vez.</p>
+  <div class="cuatro"><label for="e1">Cría<input id="e1" type="number" min="1" required></label><label for="e2">Joven<input id="e2" type="number" min="1" required></label><label for="e3">Menki<input id="e3" type="number" min="1" required></label><label for="e4">Ancestral<input id="e4" type="number" min="1" required></label><label for="e5">Súper Saiyajin<input id="e5" type="number" min="1" required></label><label for="e6">Ciel<input id="e6" type="number" min="1" required></label><label for="e7">Galáctica<input id="e7" type="number" min="1" required></label><label for="e8">GkHellsing<input id="e8" type="number" min="1" required></label><label for="e9">TTO<input id="e9" type="number" min="1" required></label><label for="e10">Titán Primordial<input id="e10" type="number" min="1" required></label></div></form>
  <section id="cuentas"><h2>Cuentas <span id="cuantas"></span></h2>
   <label for="buscar">Buscar<input id="buscar" type="search" autocomplete="off"></label>
   <label class="check"><input type="checkbox" id="inactivos"> Solo quienes llevan 7 días o más sin entrar</label>
   <ul id="lista"></ul></section>
 </div>
+<div id="barra" hidden><span>Tienes cambios sin guardar</span><button type="button" id="nada">Descartar</button><button type="button" id="todo" class="main">Guardar todo</button></div>
 <p id="msg" role="status"></p>
 </main>
 <dialog id="seguro"><h2>¿Eliminar la cuenta?</h2><p id="quien"></p><div class="two"><button id="no">Cancelar</button><button id="si" class="danger">Eliminar</button></div></dialog>
