@@ -15,10 +15,11 @@ const sucio=new Set(),ETA=i=>/^e\d+$/.test(i),PRE=i=>i=='premio'||i=='premiados'
 const set=(i,v)=>{if(document.activeElement!==$(i)&&!sucio.has(i))$(i).value=v},barra=()=>$('barra').hidden=!sucio.size,limpia=f=>{for(const i of[...sucio])if(f(i))sucio.delete(i);barra()};
 addEventListener('input',e=>{const i=e.target.id;if(ETA(i)||PRE(i)){sucio.add(i);barra();if(ETA(i))marcaMal()}});
 function marcaMal(){let a=0,mal=null;for(const i of campos()){const e=$('e'+i),v=+e.value,m=!(v>a);e.classList.toggle('mal',m);if(m&&!mal)mal=e;a=Math.max(a,v)}return mal}
-const campos=()=>D.etapas.slice(1).map((_,i)=>i>4&&D.etapas.length<11?i+2:i+1);
+/* qué casillas usa la base: 20 etapas (13-fases-y-mascotas.sql), 11 (10-ciel.sql) o las 10 de antes */
+const campos=()=>({20:D.etapas.slice(1).map((_,i)=>i+1),11:[1,2,3,4,6,7,10,12,14,17]})[D.etapas.length]||[1,2,3,4,6,10,12,14,17];
 function draw(){
  $('login').hidden=true;$('panel').hidden=false;$('out').hidden=false;
- set('premio',D.premio);set('premiados',D.premiados);{const u=campos();for(let i=1;i<11;i++){const e=$('e'+i),k=u.indexOf(i);e.disabled=k<0;e.parentNode.hidden=k<0;if(k>=0)set('e'+i,D.etapas[k+1])}} // Ciel (la 6) aparece al ejecutar 10-ciel.sql
+ set('premio',D.premio);set('premiados',D.premiados);{const u=campos();for(let i=1;i<20;i++){const e=$('e'+i),k=u.indexOf(i);e.disabled=k<0;e.parentNode.hidden=k<0;if(k>=0)set('e'+i,D.etapas[k+1])}}
  evento();
  $('avance').textContent=`El grupo lleva ${D.total} puntos este mes y Menki está en la etapa ${D.etapa+1} de ${D.etapas.length}.`;
  $('anuncios').replaceChildren(...(D.anuncios.length?D.anuncios.map(a=>{const li=mk('li'),d=mk('div'),b=mk('button','Quitar');b.type='button';d.append(mk('b',a.titulo),mk('p',a.texto),mk('p',new Date(a.cuando).toLocaleDateString('es',{day:'numeric',month:'long'}),'note'));b.onclick=()=>act('admin_quitar_anuncio',{p_id:a.id},'Anuncio quitado');li.append(d,b);return li}):[mk('li','No hay anuncios.')]));
