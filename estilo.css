@@ -390,3 +390,14 @@ body[data-v=perfil][data-tema=c-samu] header,body[data-tema=c-samu] nav{backgrou
 @media(orientation:landscape) and (max-height:500px){#cbar{max-height:58%}.cfila button{min-height:36px}.clis button{flex-basis:96px}.clis canvas{width:62px;height:54px}}
 
 dialog #vozm{left:-20px;right:auto;top:50%;bottom:auto;transform:translateY(-50%)}
+/* menki-24: invitar, micrófono y barra compacta del condominio */
+body:not(.sn) .si16{display:none}body:not(.sn) .jun .two{grid-template-columns:1fr}.jun .two{margin:auto 14px 0}.jun .two button{margin:0}.jun .ayu{margin-top:8px;min-height:40px;font-size:14px}
+.invis h3{margin:12px 0 4px}.invis ul{display:grid;gap:5px;max-height:220px;overflow:auto}.invis li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 4px 3px 12px;border-radius:12px;background:var(--peach);font-weight:700;overflow-wrap:anywhere}.invis li button{min-height:40px;padding:2px 14px;font-size:14px;flex:none}#jefe .invis li{background:#ffffff14}
+#grude,#jayu{margin-top:12px}#jayu summary{--line:#ffffff40}#grut,#jefe h2{padding-right:0;margin-bottom:10px}#grude summary,#jayu summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-weight:800;box-shadow:inset 0 0 0 2px var(--line)}#grude .como,#jayu .como{margin-top:8px}
+.vozvo{display:grid;gap:2px;margin:2px 0 8px;font-weight:700}.vozvo input{width:100%;min-height:32px;margin:0;padding:0}
+#cbar{gap:4px;max-height:44%;padding:6px 8px max(6px,env(safe-area-inset-bottom,0px))}#cbar p{font-size:12.5px;line-height:1.15}.cfila{flex-wrap:nowrap;justify-content:safe center;gap:5px;overflow-x:auto;scrollbar-width:none}.cfila::-webkit-scrollbar{display:none}.cfila button{flex:none;min-height:36px;padding:2px 11px;font-size:13px;white-space:nowrap}
+#cbar.solo{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 12px);bottom:max(6px,env(safe-area-inset-bottom,0px));padding:6px 8px;border-radius:16px;box-shadow:0 0 0 2px #29235a}
+.clis{gap:6px;padding:1px 1px 4px}.clis button{flex-basis:88px;padding:3px 3px 4px;font-size:11.5px;line-height:1.1}.clis canvas{width:58px;height:50px}.clis small{font-size:11.5px}
+/* mientras sale el aviso de abajo, la etiqueta del visitante no se le encima */
+@media(max-width:899px){body:has(#say[style*="opacity: 1"]) #visb{visibility:hidden}}
+@media(orientation:landscape) and (max-height:500px){#cbar{max-height:46%}.cfila button{min-height:34px}.clis button{flex-basis:84px}.clis canvas{width:46px;height:40px}}
