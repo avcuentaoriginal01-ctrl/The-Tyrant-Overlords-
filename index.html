@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="estilo.css?v=17">
+<link rel="stylesheet" href="estilo.css?v=18">
 </head><body data-v="menki">
 <p id="offline" hidden role="status">Sin conexión. Reintentando...</p>
 <div id="auth" hidden><form id="form">
@@ -25,7 +25,7 @@
 </form></div>
 <div id="app" hidden>
 <header><h1>Alimenta a Menki</h1>
- <nav aria-label="Secciones"><a href="#menki">Menki</a><a href="#juegos">Juegos</a><a href="#tienda">Tienda</a><a href="#perfil">Perfil</a><a class="r" href="#ranking">Ranking</a></nav>
+ <nav aria-label="Secciones"><a href="#menki">Menki</a><a href="#juegos">Juegos</a><a href="#tienda">Tienda</a><a href="#perfil">Perfil</a><a class="r" href="#ranking">Grupo</a></nav>
  <a id="adm" href="admin.html" hidden>Admin</a>
  <button id="snd"></button>
  <button id="aj"></button>
@@ -42,7 +42,7 @@
    <g class="pl" fill="#8d3a5b"><path d="M70 640q-30-60-6-110 26 50 6 110zM70 640q0-60 50-86 4 54-50 86zM70 640q-10-40-58-50 8 42 58 50z"/><path d="M838 636q-30-60-6-110 26 50 6 110zM838 636q0-60 50-86 4 54-50 86zM838 636q-10-40-58-50 8 42 58 50z"/></g>
   </svg>
   <canvas id="cv" role="img" aria-label="Menki, la criatura del grupo, animada"></canvas>
-  <div class="hud"><p id="stage"></p><div class="bars"><div><p><span>Crecimiento</span><span id="xt"></span></p><div class="bar"><i id="xb"></i></div></div><div><p><span>Hambre</span><span id="ht"></span></p><div class="bar"><i id="hb"></i></div></div></div></div>
+  <div class="hud"><p id="stage"></p><div class="bars"><div class="bar"><i id="xb"></i><p><span>Crecimiento</span><span id="xt"></span></p></div><div class="bar"><i id="hb"></i><p><span>Hambre</span><span id="ht"></span></p></div></div></div>
   <p id="estado" hidden></p>
   <div id="evo" hidden><h2>¡Menki evolucionó mientras no estabas!</h2><p id="evot"></p><button class="main" id="evob">Ver la evolución</button></div>
   <div id="say" role="status"></div>
@@ -100,7 +100,7 @@
   <div data-t="sonido"><label for="vmus">Música<input type="range" id="vmus" min="0" max="100"></label><label for="vfx">Efectos<input type="range" id="vfx" min="0" max="100"></label><button type="button" id="aj3"></button></div></div>
 </div></section>
 <aside>
- <div id="tabs"><button data-tab="rank"><span aria-hidden="true">🏆</span>Ranking</button><button data-tab="liga"><span aria-hidden="true">⚔️</span>Liga</button><button data-tab="anun"><span aria-hidden="true">📣</span>Anuncios<b id="nuevo"></b></button><button data-tab="even"><span aria-hidden="true">🐲</span>Eventos</button><button data-tab="fama"><span aria-hidden="true">👑</span>Salón</button><button data-tab="ulti"><span aria-hidden="true">🍽️</span>Últimas comidas</button></div>
+ <div id="tabs"><button data-tab="rank"><span aria-hidden="true">🏆</span>Ranking<b class="nv" data-n="rank"></b></button><button data-tab="liga"><span aria-hidden="true">⚔️</span>Liga<b class="nv" data-n="liga"></b></button><button data-tab="anun"><span aria-hidden="true">📣</span>Anuncios<b class="nv" id="nuevo" data-n="anun"></b></button><button data-tab="even"><span aria-hidden="true">🐲</span>Eventos<b class="nv" data-n="even"></b></button><button data-tab="fama"><span aria-hidden="true">👑</span>Salón<b class="nv" data-n="fama"></b></button><button data-tab="ulti"><span aria-hidden="true">🍽️</span>Últimas comidas<b class="nv" data-n="ulti"></b></button></div>
  <div id="pliga" hidden><h2>Liga de duelos</h2><p class="note">Ganas copas en los duelos y la tabla empieza de cero cada mes.</p><ol id="liga"></ol><h2>Récords del grupo</h2><ul id="recs"></ul></div>
  <div id="pfama" hidden><h2>Lo mejor del mes</h2><ul id="resu"></ul><h2 id="resut">El mes pasado</h2><ul id="resup"></ul><h2>Salón de la fama</h2><p class="note">Los ganadores de cada mes, tal como estaban al terminar.</p><ul id="fama"></ul></div>
  <div id="peven" hidden><h2>Eventos</h2><div id="navi" hidden></div><div id="evento" hidden></div><p id="sineven" class="note">Por ahora no hay monstruo este mes. Cuando lo elijan, saldrá aquí con su cuenta regresiva.</p></div>
@@ -110,7 +110,7 @@
  <div id="pulti" hidden><h2>Últimas comidas</h2><ul id="log"><li>Todavía nadie le ha dado de comer.</li></ul></div>
  <div class="row"><p>Jugando como <b id="user"></b></p><button id="out">Cerrar sesión</button></div>
 </aside>
-<div id="burb" hidden><div role="menu" aria-label="Secciones del grupo"><button role="menuitem" data-tab="rank" style="--i:0"><span aria-hidden="true">🏆</span>Ranking</button><button role="menuitem" data-tab="liga" style="--i:1"><span aria-hidden="true">⚔️</span>Liga</button><button role="menuitem" data-tab="anun" style="--i:2"><span aria-hidden="true">📣</span>Anuncios</button><button role="menuitem" data-tab="even" style="--i:3"><span aria-hidden="true">🐲</span>Eventos</button><button role="menuitem" data-tab="fama" style="--i:4"><span aria-hidden="true">👑</span>Salón</button><button role="menuitem" data-tab="ulti" style="--i:5"><span aria-hidden="true">🍽️</span>Últimas comidas</button></div></div>
+<div id="burb" hidden><div role="menu" aria-label="Secciones del grupo"><button role="menuitem" data-tab="rank" style="--i:0"><span aria-hidden="true">🏆</span>Ranking<b class="nv" data-n="rank"></b></button><button role="menuitem" data-tab="liga" style="--i:1"><span aria-hidden="true">⚔️</span>Liga<b class="nv" data-n="liga"></b></button><button role="menuitem" data-tab="anun" style="--i:2"><span aria-hidden="true">📣</span>Anuncios<b class="nv" data-n="anun"></b></button><button role="menuitem" data-tab="even" style="--i:3"><span aria-hidden="true">🐲</span>Eventos<b class="nv" data-n="even"></b></button><button role="menuitem" data-tab="fama" style="--i:4"><span aria-hidden="true">👑</span>Salón<b class="nv" data-n="fama"></b></button><button role="menuitem" data-tab="ulti" style="--i:5"><span aria-hidden="true">🍽️</span>Últimas comidas<b class="nv" data-n="ulti"></b></button></div></div>
 <div id="first" hidden role="dialog" aria-label="Instalar"><b>Lleva a Menki en tu pantalla</b><p>Agrega el juego como app a tu celular o escritorio.</p><div><button class="main" id="yes">Agregar</button><button id="later">Ahora no</button></div></div>
 </div>
 <p id="toast" role="status" hidden></p><div id="logro" role="status" hidden></div><button type="button" id="avj" hidden><b id="avt" role="status"></b><small id="avs"></small></button>
@@ -121,7 +121,7 @@
 <dialog id="jefe"><h2 id="jnom"></h2><p class="note" id="jdes"></p><canvas id="jcv" width="720" height="440" role="img" aria-label="El monstruo de fin de mes"></canvas><div id="jmon" class="chips" hidden></div><h3>Elige tu clase</h3><div id="jcla"></div><p id="jclad" class="note"></p><ul id="jcom" class="como"></ul><h3>En la puerta</h3><ul id="jgen"></ul><p id="jmsg" role="status"></p><button class="main" id="jini"></button><button id="jsal">Salir</button></dialog>
 <dialog id="ajustes"><h2>Ajustes</h2><p id="ajnota" class="note"></p>
  <h3>Botones de los juegos</h3><p class="note">Muévelos a donde alcance tu dedo. El teléfono parado y acostado se guardan aparte.</p><div id="ajmov" class="chips"></div>
- <label for="ajtam">Tamaño<input type="range" id="ajtam" min="70" max="150" step="5"></label><label for="ajopa">Qué tanto se ven<input type="range" id="ajopa" min="25" max="100" step="5"></label>
+ <label for="ajtam">Tamaño<input type="range" id="ajtam" min="70" max="220" step="5"></label><label for="ajopa">Qué tanto se ven<input type="range" id="ajopa" min="25" max="100" step="5"></label>
  <label class="ch"><input type="checkbox" data-a="zurdo">Modo zurdo: cambia los botones de lado</label><label class="ch"><input type="checkbox" data-a="fija">Palanca fija en duelos y jefe</label>
  <h3>Pantalla</h3><label class="ch" id="ajacol"><input type="checkbox" data-a="acostar">Acostar la jungla, los duelos y el jefe sin girar el teléfono</label><label class="ch" id="ajcompl"><input type="checkbox" data-a="completa">Pantalla completa al jugar</label><label class="ch"><input type="checkbox" data-a="sacude">Temblor de pantalla contra el jefe</label><label class="ch" id="ajvibl"><input type="checkbox" data-a="vibra">Vibrar con los golpes</label>
  <p class="ajp">Tamaño de las letras</p><div id="ajtx" class="chips"></div>
@@ -132,9 +132,9 @@
 <div id="arena" hidden>
  <div class="top"><span id="gname"></span><span id="clock"></span><button id="aj2"></button><button id="quit">Salir</button></div>
  <div class="pit"><canvas id="gcv" aria-label="Minijuego"></canvas><div id="board" hidden></div>
-  <div id="card" hidden><div><canvas id="cmenki" width="260" height="240" aria-hidden="true"></canvas><h2 id="ch"></h2><ul id="cc" class="como" hidden></ul><p id="ct"></p><p id="cx" role="status"></p><button class="main" id="go"></button><button id="go2" hidden></button></div></div><div id="gira" role="alert"><svg viewBox="0 0 120 120" aria-hidden="true"><g class="tel"><rect x="40" y="18" width="40" height="76" rx="8" fill="#fff" stroke="#29235a" stroke-width="5"/><path d="M47 28h26v50H47z" fill="#8fd0ff"/><circle cx="60" cy="86" r="3" fill="#29235a"/></g><path d="M20 78q4 26 30 28M50 106l-9-8m9 8l-10 6" fill="none" stroke="#ffd15c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Por favor, pon la pantalla en horizontal para poder jugar</b><p>¿Tu teléfono no gira? Usa este botón y el juego se acuesta solo.</p><button type="button" class="main" id="acuesta">Acostar el juego</button></div><div id="edbar" hidden><p id="edt"></p><div><button type="button" id="edmen" aria-label="Botones más pequeños">−</button><span>Tamaño</span><button type="button" id="edmas" aria-label="Botones más grandes">+</button><button type="button" id="edre">Restablecer</button><button type="button" class="main" id="edok">Listo</button></div></div></div>
+  <div id="card" hidden><div><canvas id="cmenki" width="260" height="240" aria-hidden="true"></canvas><h2 id="ch"></h2><ul id="cc" class="como" hidden></ul><p id="ct"></p><p id="cx" role="status"></p><button class="main" id="go"></button><button id="go2" hidden></button></div></div><div id="gira" role="alert"><svg viewBox="0 0 120 120" aria-hidden="true"><g class="tel"><rect x="40" y="18" width="40" height="76" rx="8" fill="#fff" stroke="#29235a" stroke-width="5"/><path d="M47 28h26v50H47z" fill="#8fd0ff"/><circle cx="60" cy="86" r="3" fill="#29235a"/></g><path d="M20 78q4 26 30 28M50 106l-9-8m9 8l-10 6" fill="none" stroke="#ffd15c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Por favor, pon la pantalla en horizontal para poder jugar</b><p>¿Tu teléfono no gira? Usa este botón y el juego se acuesta solo.</p><button type="button" class="main" id="acuesta">Acostar el juego</button></div><div id="edbar" hidden><p id="edt"></p><div><button type="button" id="edmen" aria-label="Botones más pequeños">−</button><span>Tamaño: <b id="eds">Todos</b></span><button type="button" id="edmas" aria-label="Botones más grandes">+</button><button type="button" id="edre">Restablecer</button><button type="button" class="main" id="edok">Listo</button></div></div></div>
  <ul id="won" aria-label="Comida ganada en esta partida"></ul>
 </div>
 <script src="config.js"></script>
-<script src="juego.js?v=17"></script>
+<script src="juego.js?v=18"></script>
 </body></html>

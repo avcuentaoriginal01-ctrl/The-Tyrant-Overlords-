@@ -1315,7 +1315,7 @@ function misionesUi(x){if(!x)return;MIS=x;$('misi').hidden=false;const a=$('mlis
  for(const m of x.hoy){filaMision(a,m.id,m,MISION[m.clave]);if(m.van>=m.meta&&!m.cobrada&&misVan[m.id]<m.meta)say(`¡Misión lista! ${MISION[m.clave][1](m.meta)}. Recoge tu premio más abajo`);misVan[m.id]=m.van}
  const s=x.semana,b=$('msem');if(x.pasada)filaMision(b,'pasada',{...x.pasada,van:1,meta:1,lista:true},['🎁',()=>'Premio del grupo de la semana pasada'],`¡Lo lograron! Premio: ${premioDe(x.pasada)}`);else b.querySelector('[data-k=pasada]')?.remove();
  if(s){const li=filaMision(b,'semana',s,[MISION[s.clave][0],n=>{const x=MISION[s.clave][1](n);return'Entre todos: '+x[0].toLowerCase()+x.slice(1)}],`${s.van} de ${s.meta}. Tú: ${s.mio}. ${s.dias<2?'Termina hoy':`Quedan ${s.dias} días`}. Premio: ${premioDe(s)}`);if(s.lista&&!s.mio)li.lastChild.hidden=true}
- naviUi()}
+ naviUi();if(ST)news()}
 async function recoge(k,b){b.disabled=true;const r=await call('reclamar_mision',{p_id:k});b.disabled=false;if(!r)return misionesPronto(100);sfx('comprar');misionesUi(r.misiones);say(`Ganaste ${r.gano_monedas} monedas y 1 ${FOODS[r.gano_comida].n.toLowerCase()}`);if(k=='semana'||k=='pasada')fiesta()}
 
 /* ---------- regalo de cada día y cofre de Año Nuevo ---------- */
@@ -1528,7 +1528,7 @@ const COMO={
  receta:[['Mirar','Fíjate en qué orden se iluminan los ingredientes.'],['Repetir','Tócalos en ese mismo orden. Cada ronda añade uno más.'],['Ganar','Cada ronda da 2 comidas, y 3 desde la cuarta.'],['Cuidado','Tienes una segunda oportunidad. Desde la cuarta ronda cambian de lugar.']],
  serpiente:[['Mover','Desliza el dedo, usa las flechas o toca hacia donde quieres ir.'],['Ganar','Cada comida que tocas se suma a la fila y es tuya.'],['Cuidado','No choques con arbustos, rocas, animales ni con tu propia fila. Tienes un escudo para un golpe.']],
  poker:[['Jugar','Toca las cartas que quieras cambiar y luego muestra tu juego. Son 6 manos contra Pelusa y Trueno.'],['Ganar','Ganar da de 2 a 14 comidas, según qué tan buena sea tu mano.'],['Doblar','Sirve para asustarlos y ganar más, pero si pierdes te cuesta una mano.'],['Ojo','Ellos también suben y a veces fingen. Aquí no pierdes nada tuyo.']],
- jungla:[['Mover','Botones ◀ ▶, o las flechas del teclado.'],['Saltar','Botón Saltar o espacio. Cae encima de los enemigos para vencerlos.'],['Atacar','Botón Atacar o la tecla X: lanza burbujas.'],['Jefes','Salen al llenarse la barra de peligro. Dispárales, esquiva y písalos cuando se cansen. Al ganar eliges una mejora.']]};
+ jungla:[['Mover','Botones ◀ ▶, o las flechas del teclado.'],['Saltar','Solo con el botón Saltar (o espacio en la computadora). Cae encima de los enemigos para vencerlos.'],['Atacar','Botón Atacar o la tecla X: lanza burbujas.'],['Jefes','Salen al llenarse la barra de peligro. Dispárales, esquiva y písalos cuando se cansen. Al ganar eliges una mejora.']]};
 /* pinta una lista de pasos [título, texto] */
 const pasos=(u,l)=>{u.replaceChildren(...(l||[]).map(([a,b])=>{const li=document.createElement('li'),k=document.createElement('b');k.textContent=a;li.append(k,' '+b);return li}));u.hidden=!l?.length};
 const PEND='menki-partida';
@@ -1934,9 +1934,9 @@ G.jungla={t:99,free:1,
  cam(b,s){b.st=s;b.t=0;b.he={};b.po='q'},
  hiere(g,n,p){const b=g.je,v=Math.ceil(b.hp);b.hp=Math.max(0,b.hp-n);b.zu=.14;if(b.hp<.01)b.hp=0;if(!b.hp){b.y=b.ys;b.oc=b.so=b.ata1=0;g.pe=[];this.tiembla(g);sfx('fiesta');pop(this.px(g,b.x),(b.y-b.J.alto)*3,'¡Vencido!',10);return this.cam(b,'muere')}if(Math.ceil(b.hp)<v)pop(this.px(g,b.x),(b.y-b.J.alto)*3,'¡Buen golpe!',10);if(n==1)this.cam(b,'golpe')},
  tecla(g,k,on,rep){if(g.mj&&on&&!rep){if(/^[123]$/.test(k)){this.elige(g,k-1);return true}}const z={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',' ':'s',ArrowUp:'s',w:'s',x:'x',k:'x',f:'x'}[k.length==1?k.toLowerCase():k];if(!z)return false;if(!rep)this.pone(g,z,on);return true},
- /* izquierda o derecha si el dedo cae cerca de esos botones (hacia arriba alcanza más); todo lo demás es salto */
- zonaB(x,y){const d=k=>{const[u,v,r]=lugar('jungla',k);return Math.hypot(x-u,(y-v)*(y<v?.5:1))-r},l=d('l'),r=d('r'),m=Math.min(l,r),[u,v,w]=lugar('jungla','x'),e=Math.hypot(x-u,y-v)-w;if(e<14&&e<m&&e<d('s'))return'x';return m<22&&m<d('s')?l<r?'l':'r':'s'},
- dedo(g,id,x,y,on){if(g.mj){if(on==1&&g.mj.t>.4){const w=Math.min(190,V.vw/3-8);for(let i=0;i<3;i++)if(Math.abs(x-(i-1)*(w+6))<w/2&&y>180&&y<470)this.elige(g,i)}return}const a=g.de[id];if(!on){if(a){this.pone(g,a,0);delete g.de[id]}return}if(on==2&&(!a||a=='s'||a=='x'))return;const z=this.zonaB(x,y);if(z==a||on==2&&(z=='s'||z=='x'))return;if(a)this.pone(g,a,0);g.de[id]=z;this.pone(g,z,1)},
+ /* solo cuentan los botones: saltar y atacar, tocándolos; izquierda y derecha perdonan un poco más hacia arriba. Fuera de ellos no pasa nada */
+ zonaB(x,y){const d=k=>{const[u,v,r]=lugar('jungla',k);return Math.hypot(x-u,(y-v)*(y<v?.5:1))-r},l=d('l'),r=d('r'),m=Math.min(l,r),k=toque('jungla',['s','x'],x,y),q=k?Math.hypot(x-lugar('jungla',k)[0],y-lugar('jungla',k)[1])-lugar('jungla',k)[2]:1e9;return m<22&&m<q?l<r?'l':'r':k},
+ dedo(g,id,x,y,on){if(g.mj){if(on==1&&g.mj.t>.4){const w=Math.min(190,V.vw/3-8);for(let i=0;i<3;i++)if(Math.abs(x-(i-1)*(w+6))<w/2&&y>180&&y<470)this.elige(g,i)}return}const a=g.de[id];if(!on){if(a){this.pone(g,a,0);delete g.de[id]}return}if(on==2&&(!a||a=='s'||a=='x'))return;const z=this.zonaB(x,y);if(!z||z==a||on==2&&(z=='s'||z=='x'))return;if(a)this.pone(g,a,0);g.de[id]=z;this.pone(g,z,1)},
  polvo(g,x,y,f,n=6){for(let i=0;i<n&&g.pa.length<70;i++)g.pa.push({x,y,vx:(R()-.5)*90,vy:-R()*90,l:.5,f})},
  px:(g,x)=>(x-g.cam)*3-V.vw/2,
  dano(g,foso){if(g.inv&&!foso)return;sfx('malo');g.inv=1.6;const X=this.px(g,g.x);if(g.sh){g.sh=0;pop(X,(g.y>PXH?150:g.y-30)*3,'¡Te salvó el escudo!')}else{g.v--;pop(X,(g.y>PXH?150:g.y-30)*3,g.v?`Quedan ${g.v} ${g.v==1?'vida':'vidas'}`:'¡Ay!')}
@@ -2200,15 +2200,15 @@ const pon=(im,x,y,t,rev,a=0,sx=1,sy=1)=>{c.save();c.translate(x,y);c.rotate(a);c
 const nuevoMando=()=>({x:0,y:0,h:0,a:0,b:0,c:0,g:.95,f:.6,id:null,ox:0,oy:0,px:0,py:0,bt:{},k:{}});
 /* los lugares salen de ajustes.js: cada quien puede moverlos */
 const botonDe=(x,y,l,gr='palanca')=>toque(gr,l,x,y);
-function tira(m,x,y){const J=54*AJ.tam,P=AJ.fija;let a=x-m.ox,b=y-m.oy;const d=Math.hypot(a,b);if(d>J){if(!P){m.ox+=a*(1-J/d);m.oy+=b*(1-J/d)}a*=J/d;b*=J/d}m.px=m.ox+a;m.py=m.oy+b;const q=Math.hypot(a,b)<9?0:1;m.x=a/J*q;m.y=b/J*q}
+function tira(m,x,y){const J=lugar('palanca','p')[2],P=AJ.fija;let a=x-m.ox,b=y-m.oy;const d=Math.hypot(a,b);if(d>J){if(!P){m.ox+=a*(1-J/d);m.oy+=b*(1-J/d)}a*=J/d;b*=J/d}m.px=m.ox+a;m.py=m.oy+b;const q=Math.hypot(a,b)<9?0:1;m.x=a/J*q;m.y=b/J*q}
 function mandoDedo(m,id,x,y,on,l=['a','b']){if(on==1){const k=botonDe(x,y,l);if(k){m.bt[id]=k;m[k]++;if(k=='a')m.h=1;return}if(m.id!==null)return;if(AJ.fija){const[u,v,r]=lugar('palanca','p');if(Math.hypot(x-u,y-v)>r+60)return;m.id=id;m.ox=u;m.oy=v;tira(m,x,y)}else if(x<V.vw/2-190||y>60){m.id=id;m.ox=m.px=x;m.oy=m.py=y}}
  else if(on==2){if(id===m.id)tira(m,x,y)}
  else{if(id===m.id){m.id=null;m.x=m.y=0}if(m.bt[id]){if(m.bt[id]=='a')m.h=0;delete m.bt[id]}}}
 const TEC={ArrowUp:'u',w:'u',W:'u',ArrowDown:'d',s:'d',S:'d',ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',' ':'A',j:'A',J:'A',Shift:'B',k:'B',K:'B',l:'C',L:'C',Enter:'A'};
 function mandoTecla(m,k,on,rep){const z=TEC[k];if(!z)return false;if(rep)return true;m.k[z]=on;if(z=='A'){m.h=on;if(on)m.a++}else if(z=='B'){if(on)m.b++}else if(z=='C'){if(on)m.c++}else{const x=(m.k.r?1:0)-(m.k.l?1:0),y=(m.k.d?1:0)-(m.k.u?1:0),q=x&&y?.707:1;m.x=x*q;m.y=y*q}return true}
-function pintaMando(m,l,gr='palanca'){const J=54*AJ.tam;let P=m.id!==null?[m.ox,m.oy,m.px,m.py]:null;if(!P&&AJ.fija&&gr=='palanca'&&tactil.matches){const[u,v]=lugar(gr,'p');P=[u,v,u,v]}
+function pintaMando(m,l,gr='palanca'){const J=lugar('palanca','p')[2];let P=m.id!==null?[m.ox,m.oy,m.px,m.py]:null;if(!P&&AJ.fija&&gr=='palanca'&&tactil.matches){const[u,v]=lugar(gr,'p');P=[u,v,u,v]}
  if(P){c.globalAlpha=AJ.opa*.55;form(()=>el(P[0],P[1],J,J),'#ffffff88',0,3);c.globalAlpha=AJ.opa*.94;form(()=>el(P[2],P[3],J*.46,J*.46),'#fff',0,3.4);c.globalAlpha=1}
- for(const[k,t,cd,f]of l){const[x,y,r]=lugar(gr,k),on=k=='a'&&m.h;c.globalAlpha=AJ.opa*(cd?.6:1);form(()=>el(x,y,r,r),on?'#ffe28a':f||'#fff',()=>cd&&blob(()=>{c.moveTo(x,y);c.arc(x,y,r+3,-PI/2,-PI/2+PI*2*Math.min(1,cd))},'#29235a66'),3.6);c.globalAlpha=Math.min(1,AJ.opa+.25);txt(t,x,y+5,(k=='a'?17:13)*AJ.tam);c.globalAlpha=1}}
+ for(const[k,t,cd,f]of l){const[x,y,r]=lugar(gr,k),on=k=='a'&&m.h;c.globalAlpha=AJ.opa*(cd?.6:1);form(()=>el(x,y,r,r),on?'#ffe28a':f||'#fff',()=>cd&&blob(()=>{c.moveTo(x,y);c.arc(x,y,r+3,-PI/2,-PI/2+PI*2*Math.min(1,cd))},'#29235a66'),3.6);c.globalAlpha=Math.min(1,AJ.opa+.25);txt(t,x,y+r*.12,r*.375);c.globalAlpha=1}}
 
 /* ===== duelos.js ===== */
 /* Duelos en línea: sala de espera, conexión entre los teléfonos, marcador, caritas, revancha y liga.
@@ -3015,12 +3015,14 @@ function ligaUi(){const l=ST.liga||[],k=JSON.stringify([l,ST.resumen,ST.records]
 
 /* ===== ajustes.js ===== */
 /* Ajustes de cada teléfono (la tuerca): botones de los juegos, pantalla y vibración. Se guardan solo en este dispositivo. */
-const AJ0={tam:1,opa:.9,zurdo:false,fija:false,acostar:false,completa:false,sacude:true,vibra:true,texto:0,lug:{}};
+const AJ0={tam:1,opa:.9,zurdo:false,fija:false,acostar:false,completa:false,sacude:true,vibra:true,texto:0,lug:{},tb:{}};
+const TAMAX=2.2; // hasta dónde pueden crecer los botones
 const AJ={...AJ0};try{Object.assign(AJ,JSON.parse(ls.get('menki-ajustes')||'{}'))}catch{}
-AJ.tam=clamp(+AJ.tam||1,.7,1.5);AJ.opa=clamp(+AJ.opa||.9,.25,1);if(!AJ.lug||typeof AJ.lug!='object')AJ.lug={};
+AJ.tam=clamp(+AJ.tam||1,.7,TAMAX);if(!AJ.tb||typeof AJ.tb!='object')AJ.tb={};AJ.opa=clamp(+AJ.opa||.9,.25,1);if(!AJ.lug||typeof AJ.lug!='object')AJ.lug={};
 const guardaAj=()=>ls.set('menki-ajustes',JSON.stringify(AJ));
 
 /* ---------- dónde va cada botón ----------
+   Todo juego nuevo que use botones los declara aquí: así se pueden mover y agrandar sin hacer nada más.
    [lado (-1 izquierda, 1 derecha), distancia a ese borde, alto (0 arriba, 640 abajo), radio, nombre] */
 const BOTONES={
  jungla:{l:[-1,50,552,44,'◀'],r:[-1,146,552,44,'▶'],s:[1,56,552,44,'Saltar'],x:[1,58,446,38,'Atacar']},
@@ -3029,7 +3031,7 @@ const BOTONES={
 const NOMGR={jungla:'Jungla',palanca:'Duelos y jefe',pastel:'Pastelazos'};
 /* cada juego recuerda un lugar para el teléfono parado y otro para el acostado */
 const llaveB=(gr,k)=>gr+(V.vw>640?'-h-':'-v-')+k;
-function lugar(gr,k){const[la,d,y,r]=BOTONES[gr][k],s=AJ.lug[llaveB(gr,k)],q=AJ.tam,R=r*q,w=V.vw/2,l=s?s[0]:AJ.zurdo?-la:la,e=s?s[1]:d*q,h=s?s[2]:640-(640-y)*q;return[clamp(l*(w-e),R-w,w-R),clamp(h,R,640-R),R]}
+function lugar(gr,k){const[la,d,y,r]=BOTONES[gr][k],s=AJ.lug[llaveB(gr,k)],q=Math.min(AJ.tam,Math.max(1,V.vw/300)),R=Math.min(r*q*(AJ.tb[llaveB(gr,k)]||1),150),w=V.vw/2,l=s?s[0]:AJ.zurdo?-la:la,e=s?s[1]:d*q,h=s?s[2]:640-(640-y)*q;return[clamp(l*(w-e),R-w,w-R),clamp(h,R,640-R),R]}
 /* de todos los botones que el dedo alcanza, el más cercano; de otra forma un botón tapaba al vecino */
 function toque(gr,ks,x,y,ex=12){let m=1e9,q;for(const k of ks){const[u,v,r]=lugar(gr,k),d=Math.hypot(x-u,y-v)-r;if(d<ex&&d<m){m=d;q=k}}return q}
 
@@ -3051,13 +3053,13 @@ const GE={free:1,init(){},step(){},draw(){const g=c.createLinearGradient(0,0,0,6
 /* los juegos de una sola persona se detienen mientras se cambian los ajustes */
 const quieto=()=>(!!ED||$('ajustes').open||faltaGirar())&&!(cur?.duelo||cur?.id=='jefe');
 function editaBotones(gr){$('ajustes').close();const propio=!cur;if(propio){abreArena({id:'editor',g:GE},'Mover botones')}ED={gr,propio};$('arena').classList.add('edita');$('edbar').hidden=false;edTexto();document.activeElement?.blur()}
-function edTexto(){$('edt').textContent=`Arrastra cada botón a donde te quede cómodo (${NOMGR[ED.gr]}).`}
-function listoEditor(){const p=ED?.propio;ED=null;guardaAj();$('edbar').hidden=true;$('arena').classList.remove('edita');if(p)closeGame();abreAjustes()}
-function pintaEditor(){blob(()=>c.rect(-V.vw/2,0,V.vw,640),'#14102eaa');for(const k in BOTONES[ED.gr]){if(k=='p'&&!AJ.fija)continue;const[x,y,r]=lugar(ED.gr,k),on=ED.k==k;c.globalAlpha=Math.max(.45,AJ.opa);form(()=>el(x,y,r,r),on?'#ffe28a':'#fff',0,4);if(k=='p')form(()=>el(x,y,r*.46,r*.46),'#c9d3f5',0,3);c.globalAlpha=1;const n=BOTONES[ED.gr][k][4];txt(n,x,y+(k=='p'?r+20:6),n.length>1?Math.min(16,r*.4):r*.7);c.setLineDash([7,7]);line(()=>el(x,y,r+7,r+7),3,on?'#ffe28a':'#ffffffaa');c.setLineDash([])}}
-function dedoEditor(id,x,y,on){if(on==1){const l=Object.keys(BOTONES[ED.gr]).filter(k=>k!='p'||AJ.fija),k=toque(ED.gr,l,x,y,22);if(!k||ED.k)return;const[u,v]=lugar(ED.gr,k);Object.assign(ED,{id,k,dx:u-x,dy:v-y});navigator.vibrate&&AJ.vibra&&navigator.vibrate(12)}
- else if(id!==ED.id||!ED.k)return;else if(on==2){const r=BOTONES[ED.gr][ED.k][3]*AJ.tam,w=V.vw/2,u=clamp(x+ED.dx,r-w,w-r),v=clamp(y+ED.dy,r,640-r);AJ.lug[llaveB(ED.gr,ED.k)]=[u<0?-1:1,Math.round(u<0?u+w:w-u),Math.round(v)]}else{ED.k=ED.id=null;guardaAj()}}
-$('edok').onclick=listoEditor;$('edre').onclick=()=>{for(const k in AJ.lug)if(k.startsWith(ED.gr+(V.vw>640?'-h-':'-v-')))delete AJ.lug[k];guardaAj()};
-for(const[id,d]of[['edmen',-.1],['edmas',.1]])$(id).onclick=()=>{AJ.tam=clamp(Math.round((AJ.tam+d)*10)/10,.7,1.5);guardaAj()};
+function edTexto(){$('edt').textContent=`Arrastra para mover. Toca un botón para cambiar solo su tamaño, o el fondo para todos.`;$('eds').textContent=ED.s?({'◀':'Izquierda','▶':'Derecha'}[BOTONES[ED.gr][ED.s][4]]||BOTONES[ED.gr][ED.s][4]):'Todos'}
+function listoEditor(){$('edbar').classList.remove('lejos');const p=ED?.propio;ED=null;guardaAj();$('edbar').hidden=true;$('arena').classList.remove('edita');if(p)closeGame();abreAjustes()}
+function pintaEditor(){blob(()=>c.rect(-V.vw/2,0,V.vw,640),'#14102eaa');for(const k in BOTONES[ED.gr]){if(k=='p'&&!AJ.fija)continue;const[x,y,r]=lugar(ED.gr,k),on=ED.s==k;c.globalAlpha=Math.max(.45,AJ.opa);form(()=>el(x,y,r,r),on?'#ffe28a':'#fff',0,4);if(k=='p')form(()=>el(x,y,r*.46,r*.46),'#c9d3f5',0,3);c.globalAlpha=1;const n=BOTONES[ED.gr][k][4];txt(n,x,y+(k=='p'?r+20:6),n.length>1?r*.4:r*.7);c.setLineDash([7,7]);line(()=>el(x,y,r+7,r+7),3,on?'#ffe28a':'#ffffffaa');c.setLineDash([])}}
+function dedoEditor(id,x,y,on){if(on==1){const l=Object.keys(BOTONES[ED.gr]).filter(k=>k!='p'||AJ.fija),k=toque(ED.gr,l,x,y,22);if(ED.k)return;ED.s=k||null;edTexto();if(!k)return;const[u,v]=lugar(ED.gr,k);Object.assign(ED,{id,k,dx:u-x,dy:v-y});$('edbar').classList.add('lejos');navigator.vibrate&&AJ.vibra&&navigator.vibrate(12)}
+ else if(id!==ED.id||!ED.k)return;else if(on==2){const r=lugar(ED.gr,ED.k)[2],w=V.vw/2,u=clamp(x+ED.dx,r-w,w-r),v=clamp(y+ED.dy,r,640-r);AJ.lug[llaveB(ED.gr,ED.k)]=[u<0?-1:1,Math.round(u<0?u+w:w-u),Math.round(v)]}else{ED.k=ED.id=null;$('edbar').classList.remove('lejos');guardaAj()}}
+$('edok').onclick=listoEditor;$('edre').onclick=()=>{for(const l of[AJ.lug,AJ.tb])for(const k in l)if(k.startsWith(ED.gr+(V.vw>640?'-h-':'-v-')))delete l[k];AJ.tam=1;ED.s=null;edTexto();guardaAj()};
+for(const[id,d]of[['edmen',-.1],['edmas',.1]])$(id).onclick=()=>{if(ED.s){const k=llaveB(ED.gr,ED.s);AJ.tb[k]=clamp(Math.round(((AJ.tb[k]||1)+d)*10)/10,.6,2.5)}else AJ.tam=clamp(Math.round((AJ.tam+d)*10)/10,.7,TAMAX);guardaAj()};
 
 /* ---------- panel ---------- */
 const TUERCA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.800h4l.6 2.700 1.900 1.100 2.600-.9 2 3.500-2 1.800v2.200l2 1.800-2 3.500-2.600-.9-1.900 1.100-.6 2.700h-4l-.6-2.700-1.900-1.100-2.600.9-2-3.500 2-1.800V11l-2-1.800 2-3.500 2.600.9 1.900-1.100z"/><circle cx="12" cy="12.100" r="3.200"/></svg>';
@@ -3072,7 +3074,7 @@ function abreAjustes(){suelta();const gr=grupoDe(),D=$('ajustes');$('ajmov').rep
 $('ajtam').oninput=()=>{AJ.tam=$('ajtam').value/100;guardaAj()};$('ajopa').oninput=()=>{AJ.opa=$('ajopa').value/100;guardaAj()};
 for(const[id,k]of[['ajm','m'],['ajs','s']]){$(id).oninput=()=>{ponVol(k,$(id).value/100);$(k=='m'?'vmus':'vfx').value=$(id).value};$(id).onchange=()=>sfx('atrapar',{i:2})}
 $('ajustes').addEventListener('change',e=>{const k=e.target.dataset.a;if(!k)return;AJ[k]=e.target.checked;if(k=='zurdo')for(const b in AJ.lug)if(!b.startsWith('x'))AJ.lug[b][0]*=-1;guardaAj();if(k=='acostar')acomoda()});
-$('ajre').onclick=()=>{Object.assign(AJ,AJ0,{lug:{}});guardaAj();aplicaAj();acomoda();abreAjustes();say('Ajustes como al principio')};
+$('ajre').onclick=()=>{Object.assign(AJ,AJ0,{lug:{},tb:{}});guardaAj();aplicaAj();acomoda();abreAjustes();say('Ajustes como al principio')};
 $('acuesta').onclick=()=>{AJ.acostar=true;guardaAj();acomoda()};
 
 /* ===== app.js ===== */
@@ -3119,15 +3121,21 @@ function rank(){
  $('champ').textContent=ST.campeon?`Campeón del mes pasado: ${ST.campeon.nombre} (${ST.campeon.pts})`:''}
 /* ---------- anuncios y premio ---------- */
 let tab='rank';
+/* cuántas cosas nuevas hay en cada parte de Grupo: los números van en cada burbuja y el punto rojo en el menú */
+const enPanel=t=>tab==t&&$(PANEL[t]).offsetWidth>0;
+function nuevoEvento(){const e=ST.evento;let n=(hayRegalo()?1:0)+(hayCofre()?1:0);if(e&&!e.ganado&&now()<e.cierra){const k=e.id+(now()>=e.abre?'abierto':'');if(enPanel('even'))ls.set('menki-evento',k);if(ls.get('menki-evento')!=k)n++}return n}
+function nuevoSalon(){const m=ST.salon?.[0]?.mes||'';if(!m)return 0;if(ls.get('menki-salon')==null||enPanel('fama'))ls.set('menki-salon',m);return ls.get('menki-salon')<m?1:0}
+function novedadesDe(n){let t=0;for(const k in n)t+=n[k];for(const b of document.querySelectorAll('.nv')){const v=String(n[b.dataset.n]||'');if(b.textContent!=v){b.textContent=v;b.title=v?v+(v=='1'?' cosa nueva':' cosas nuevas'):''}}
+ document.body.classList.toggle('hay',t>0);document.querySelector('nav a.r').setAttribute('aria-label',t?`Grupo, ${t} ${t==1?'cosa nueva':'cosas nuevas'}`:'Grupo')}
 function news(){const l=ST.anuncios||[],w=ST.premiados||1,win=w==1?'Gana el 1.º lugar':`Ganan los primeros ${w} lugares`;
  $('prize').textContent=ST.premio?`Premio: ${ST.premio}. ${win}.`:`${win} al terminar el mes.`;$('prize2').textContent=ST.premio||'Todavía no se ha anunciado';$('wins').textContent=win+' al terminar el mes.';
- const top=l[0]?.id||0;if(tab=='anun'&&top)ls.set('menki-anuncio',top);const nuevos=l.filter(a=>a.id>+(ls.get('menki-anuncio')||0)).length;
- $('nuevo').textContent=nuevos||'';document.body.classList.toggle('hay',nuevos>0);
+ const top=l[0]?.id||0;if(enPanel('anun')&&top)ls.set('menki-anuncio',top);const nuevos=l.filter(a=>a.id>+(ls.get('menki-anuncio')||0)).length;
+ novedadesDe({anun:nuevos,even:nuevoEvento(),fama:nuevoSalon()});
  const nk=JSON.stringify(l);if($('news').dataset.k===nk)return;$('news').dataset.k=nk;
  $('news').replaceChildren(...(l.length?l.map(a=>{const li=document.createElement('li'),b=document.createElement('b'),p=document.createElement('p'),s=document.createElement('small');b.textContent=a.titulo;p.textContent=a.texto;s.textContent=new Date(a.cuando).toLocaleDateString('es',{day:'numeric',month:'long'});li.append(b,p,s);return li}):[Object.assign(document.createElement('li'),{textContent:'No hay anuncios por ahora.'})]))}
 const PANEL={rank:'prank',liga:'pliga',anun:'panun',even:'peven',fama:'pfama',ulti:'pulti'};
 function setTab(t){tab=t;for(const k in PANEL)$(PANEL[k]).hidden=k!=t;for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab==t);if(me)news()}
-/* en el teléfono, Ranking abre burbujas que suben desde el menú */
+/* en el teléfono, Grupo abre burbujas que suben desde el menú */
 function burbujas(ver){const x=$('burb');if(ver==!x.hidden)return;x.hidden=!ver;document.querySelector('nav a.r').setAttribute('aria-expanded',ver);if(ver){sfx('poder',{vol:.5});x.querySelector('button').focus({preventScroll:true})}}
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{setTab(b.dataset.tab);if($('burb').hidden)return;burbujas(false);if(view!='ranking')location.hash='ranking';else scrollTo(0,0)};
 document.querySelector('nav a.r').onclick=e=>{e.preventDefault();burbujas($('burb').hidden)};$('burb').onclick=e=>{if(e.target===$('burb')||e.target===$('burb').firstChild)burbujas(false)};
@@ -3140,7 +3148,7 @@ function log(){const k=JSON.stringify(ST.ultimas.slice(0,5));if(k==logK)return;l
 function ui(){
  if(!me)return;const t=+ST.total,E=ST.etapas,n=E[stage+1],a=E[stage],m=mult();
  $('stage').textContent=`Etapa ${stage+1} de ${preview?STAGES.length:E.length}: ${STAGES[stage].n}`;$('scene').dataset.f=STAGES[stage].forma||'';$('scene').dataset.e=estadoMenki()||(TEMP?.fuegos&&!STAGES[stage].forma?'nuevo':'');
- $('xt').textContent=preview?'vista previa':n?`${Math.min(t,n)} / ${n}`:`${t}, al máximo`;$('xb').style.width=(preview||!n?100:clamp((t-a)/(n-a)*100,3,100))+'%';
+ $('xt').textContent=preview?'vista previa':n?`${Math.min(t,n)}/${n}`:`${t}, al máximo`;$('xb').style.width=(preview||!n?100:clamp((t-a)/(n-a)*100,3,100))+'%';
  $('ht').textContent=m==3?'¡Muchísima! x3':m==2?'Normal x2':S.emp>.6?'¡Va a reventar! x1':S.emp>.12?'¡Empachado! x1':'Lleno x1';$('hb').style.width=S.hunger+'%';
  const k=me.bolsa.reduce((a,b)=>a+b,0);$('cap').textContent=k==1?'1 comida':k+' comidas';
  FOODS.forEach((f,i)=>{const b=$('f'+i);b.disabled=!me.bolsa[i];b.lastChild.textContent=me.bolsa[i]||0;b.querySelector('small').textContent=i==5?`${Math.ceil(60*extraPts())} a ${Math.ceil(150*extraPts())} pts`:`+${Math.ceil(f.v*m*(ST.antojo?.comida===i?2:1)*extraPts())} pts`;b.classList.toggle('anto',ST.antojo?.comida===i)});
