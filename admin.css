@@ -19,3 +19,4 @@ main li strong{font-size:18px;font-variant-numeric:tabular-nums;white-space:nowr
 
 #barra{position:sticky;bottom:10px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-radius:18px;background:#29235a;color:#fff;font-weight:700}#barra span{flex:1 1 180px}#barra .main{background:#ffd15c;color:#29235a}#barra #nada{background:#fff2;color:#fff;box-shadow:none}
 input.mal{border-color:#d0432b;background:#fff0ec}
+.marcas{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:2px 12px}form[hidden],label[hidden]{display:none}

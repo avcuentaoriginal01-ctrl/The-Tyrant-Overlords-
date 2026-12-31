@@ -20,14 +20,29 @@ const campos=()=>({20:D.etapas.slice(1).map((_,i)=>i+1),11:[1,2,3,4,6,7,10,12,14
 function draw(){
  $('login').hidden=true;$('panel').hidden=false;$('out').hidden=false;
  set('premio',D.premio);set('premiados',D.premiados);{const u=campos();for(let i=1;i<20;i++){const e=$('e'+i),k=u.indexOf(i);e.disabled=k<0;e.parentNode.hidden=k<0;if(k>=0)set('e'+i,D.etapas[k+1])}}
- evento();
+ evento();extras();
  $('avance').textContent=`El grupo lleva ${D.total} puntos este mes y Menki está en la etapa ${D.etapa+1} de ${D.etapas.length}.`;
  $('anuncios').replaceChildren(...(D.anuncios.length?D.anuncios.map(a=>{const li=mk('li'),d=mk('div'),b=mk('button','Quitar');b.type='button';d.append(mk('b',a.titulo),mk('p',a.texto),mk('p',new Date(a.cuando).toLocaleDateString('es',{day:'numeric',month:'long'}),'note'));b.onclick=()=>act('admin_quitar_anuncio',{p_id:a.id},'Anuncio quitado');li.append(d,b);return li}):[mk('li','No hay anuncios.')]));
  list()}
 /* fecha en la hora de este equipo, como la pide el campo */
 const local=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);let evK=null;
-function evento(){const e=D.evento,k=JSON.stringify(e||null);$('fevento').hidden=!('evento'in D);$('evquitar').hidden=!e||e.ganado;$('evestado').textContent=!e?'Todavía no has elegido el jefe de este mes.':e.ganado?'Ya lo vencieron. Si guardas otro, será un evento nuevo.':`${$('evjefe').querySelector(`[value=${e.jefe}]`).textContent.split(',')[0]} ${new Date(e.desde)>new Date()?'llega':'está abierto desde'} el ${new Date(e.desde).toLocaleString('es',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}.`;
+function evento(){const e=D.evento,k=JSON.stringify(e||null);$('fevento').hidden=!('evento'in D);$('evquitar').hidden=!e||e.ganado;$('evestado').textContent=!e?'Todavía no has elegido el monstruo de este mes.':e.ganado?'Ya lo vencieron. Si guardas otro, será un evento nuevo.':`${$('evjefe').querySelector(`[value=${e.jefe}]`).textContent.split(',')[0]} ${new Date(e.desde)>new Date()?'llega':'está abierto desde'} el ${new Date(e.desde).toLocaleString('es',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}.`;
  if(evK===k)return;evK=k;const u=new Date();$('evjefe').value=e?.jefe||'risas';$('evdesde').value=local(e?new Date(e.desde):new Date(u.getFullYear(),u.getMonth()+1,0,20,0))}
+/* lo que llegó con 14-gran-final.sql; si todavía no se ejecuta, estas partes no se muestran */
+const COMIDAS=['Manzana','Bollo','Pizza','Muslo','Pastel','Ancestral','Helado','Taco','Sushi','Ramen','Fruta dragón','Carne asada'],DIARIOS={minotauro:'Minotauro',franken:'Frankenstein',jinete:'Jinete sin Cabeza',ciclope:'Cíclope',llorona:'La Llorona',baba:'Baba Yagá',momia:'Rey Momia',yeti:'Yeti',lobo:'Hombre Lobo',reina:'Reina de Corazones'},VISITAS={mercader:'Mercader viajero',chef:'Chef fantasma',estrellas:'Lluvia de estrellas',gato:'Gato de la suerte',hada:'Hada de las semillas',dragon:'Dragón dorado'},TIPOS={mascota:'Mascotas',color:'Colores de Menki',cabeza:'Cabeza',cara:'Cara',cuello:'Cuello',cuerpo:'Cuerpo',espalda:'Espalda',mochila:'Mochilas',marco:'Marcos'};
+const op=(v,t)=>{const o=mk('option',t);o.value=v;return o},ant={};
+/* solo se repinta si llegó algo distinto y nadie lo está cambiando */
+const nuevo=(k,v,f)=>{v=JSON.stringify(v);if(ant[k]===v||f&&$(f).contains(document.activeElement))return false;ant[k]=v;return true};
+const casillas=(id,todo,si)=>$(id).replaceChildren(...Object.entries(todo).map(([k,n])=>{const l=mk('label',null,'check'),i=mk('input');i.type='checkbox';i.value=k;i.checked=si.includes(k);l.append(i,' '+n);return l})),marcadas=id=>[...$(id).querySelectorAll('input:checked')].map(i=>i.value);
+function extras(){$('factivos').hidden=!D.activos;$('fregalo').hidden=!D.cosas;$('fvisitas').hidden=!D.visitas;
+ if(D.activos&&nuevo('act',D.activos))casillas('diarios',DIARIOS,D.activos);
+ if(D.cosas){const g=D.jugadores.map(j=>[j.id,j.nombre]).sort((a,b)=>a[1].localeCompare(b[1]));if(nuevo('para',g,'rpara')){const v=$('rpara').value;$('rpara').replaceChildren(op('','Todos los jugadores'),...g.map(x=>op(...x)));$('rpara').value=g.some(x=>x[0]==v)?v:''}
+  if(nuevo('cosas',D.cosas,'rcosa')){const v=$('rcosa').value,G=new Map,gr=(n,l)=>{const o=mk('optgroup');o.label=n;o.append(...l);return o};for(const[id,t,n]of D.cosas){if(!G.has(t))G.set(t,[]);G.get(t).push(op(id,n))}
+   $('rcosa').replaceChildren(op('monedas','Monedas'),gr('Comida',COMIDAS.map((n,i)=>op('comida:'+i,n))),...[...G].map(([t,l])=>gr(TIPOS[t]||t,l)));$('rcosa').value=v||'monedas';cuantas()}}
+ if(D.visitas){if(nuevo('vis',D.visitas)){$('vhoras').value=D.visitas.horas.join(', ');casillas('vquien',VISITAS,D.visitas.quien);$('vya').replaceChildren(op('','No, que lleguen solos'),...Object.entries(VISITAS).map(x=>op(...x)))}
+  $('vestado').textContent=D.visita?`Ahora mismo está de visita: ${VISITAS[D.visita]||D.visita}.`:'Ahora mismo no hay nadie de visita.'}}
+function cuantas(){const v=$('rcosa').value,c=v.startsWith('comida:'),m=v=='monedas';$('rnl').hidden=!c&&!m;$('rn').max=c?100:100000;if(!m&&!c)$('rn').value=1;else if(c&&+$('rn').value>100)$('rn').value=5}
+$('rcosa').onchange=cuantas;
 function list(){const q=$('buscar').value.trim().toLowerCase(),l=D.jugadores.filter(j=>j.nombre.toLowerCase().includes(q)&&(!$('inactivos').checked||j.dias>=7));
  $('cuantas').textContent=`(${D.jugadores.length})`;
  $('lista').replaceChildren(...(l.length?l.map(j=>{const li=mk('li'),d=mk('div');d.append(mk('b',j.nombre+(j.admin?' (administración)':'')),mk('p',`${pais(j.pais)}. ${j.dias<1?'Entró hoy':j.dias==1?'Entró hace 1 día':`Entró hace ${j.dias} días`}`,j.dias>=7?'old':'note'));li.append(d,mk('strong',j.pts+' pts'));
@@ -42,7 +57,10 @@ $('todo').onclick=async()=>{const b=$('todo'),s=[...sucio];b.disabled=true;let o
 $('nada').onclick=()=>{sucio.clear();document.activeElement?.blur();draw();marcaMal();barra()};
 addEventListener('beforeunload',e=>{if(sucio.size)e.preventDefault()});
 on('fanuncio',async()=>{if(await act('admin_anunciar',{p_titulo:$('titulo').value,p_texto:$('texto').value},'Anuncio enviado'))$('titulo').value=$('texto').value=''});
-on('fevento',()=>act('admin_evento',{p_jefe:$('evjefe').value,p_desde:new Date($('evdesde').value).toISOString()},'Jefe guardado. Ya sale en Eventos'));
+on('fevento',()=>act('admin_evento',{p_jefe:$('evjefe').value,p_desde:new Date($('evdesde').value).toISOString()},'Monstruo guardado. Ya sale en Eventos'));
+on('factivos',async()=>{const l=marcadas('diarios');if(l.length<2)return msg('Marca al menos 2 monstruos.');if(await act('admin_activos',{p_activos:l},'Monstruos guardados'))ant.act=0});
+on('fregalo',()=>{const p=$('rpara'),q=$('rcosa'),c=q.selectedOptions[0].textContent,n=+$('rn').value,a=q.value=='monedas'?n+' monedas':q.value.startsWith('comida:')?n+' de '+c:c;return act('admin_regalar',{p_para:p.value||null,p_cosa:q.value,p_n:n},`Regalaste ${a} a ${p.value?p.selectedOptions[0].textContent:'todos'}`)});
+on('fvisitas',async()=>{const h=[...new Set($('vhoras').value.split(/[^0-9]+/).filter(Boolean).map(Number))].sort((a,b)=>a-b),l=marcadas('vquien');if(!h.length||h.some(x=>x>21)||h.length>6)return msg('Escribe de 1 a 6 horarios, con números de 0 a 21.');if(!l.length)return msg('Marca al menos un visitante.');const y=$('vya').value;if(await act('admin_visitas',{p_horas:h,p_quien:l,p_ya:y||null},y?`${VISITAS[y]} ya llegó`:'Visitantes guardados'))$('vya').value=''});
 $('evquitar').onclick=()=>act('admin_quitar_evento',{},'Evento quitado');
 on('login',async()=>{try{const r=await rpc('entrar',{p_nombre:$('nick').value,p_clave:$('pass').value});if(r.error)return msg(r.error);token=r.token;$('pass').value='';if(await act('admin_estado'))try{localStorage.setItem('menki-token',token)}catch{}}catch(e){msg(e instanceof TypeError?'Sin conexión. Revisa tu internet.':e.message)}});
 $('out').onclick=()=>{token=null;gate()}; // sale del panel; la sesión del juego sigue abierta

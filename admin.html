@@ -26,11 +26,24 @@
   <label for="texto">Mensaje<textarea id="texto" maxlength="500" rows="3"></textarea></label>
   <button class="main">Enviar a todos</button>
   <h3>Anuncios activos</h3><ul id="anuncios"></ul></form>
- <form id="fevento"><h2>Jefe de fin de mes</h2><p class="note" id="evestado"></p>
-  <label for="evjefe">Monstruo<select id="evjefe"><option value="risas">Don Risas, el payaso del circo siniestro</option><option value="hueso">Huesón, el rey esqueleto</option><option value="ceniza">Vorax, el dragón del volcán</option><option value="abismo">Krakón, el kraken del abismo</option><option value="vacio">El Vacío, el ojo eterno</option></select></label>
+ <form id="fevento"><h2>Monstruo de fin de mes</h2><p class="note" id="evestado"></p>
+  <label for="evjefe">Monstruo<select id="evjefe"><option value="risas">Don Risas, el payaso del circo siniestro</option><option value="hueso">Huesón, el rey esqueleto</option><option value="ceniza">Vorax, el dragón del volcán</option><option value="abismo">Krakón, el kraken del abismo</option><option value="vacio">El Vacío, el ojo eterno</option><option value="dracula">Drácula, conde de la noche eterna</option><option value="medusa">Medusa, la reina de las mil serpientes</option><option value="anubis">Anubis, el que pesa los corazones</option><option value="fenrir">Fenrir, el lobo que rompió sus cadenas</option><option value="quetzal">Quetzalcóatl, la serpiente de plumas</option></select></label>
   <label for="evdesde">Cuándo se abre la puerta<input id="evdesde" type="datetime-local" required></label>
-  <p class="note">Queda abierta 2 días. Se necesitan 3 jugadores conectados a la vez. Todos lo verán en Eventos con su cuenta regresiva. Tú puedes probarlo antes a solas: entra al juego, abre Grupo, luego Eventos, y toca “Practicar a solas”.</p>
-  <button class="main">Guardar jefe</button><button type="button" id="evquitar">Quitar evento</button></form>
+  <p class="note">Queda abierta 2 días. Se puede ir solo o en grupo de hasta 5 jugadores. Todos lo verán en Eventos con su cuenta regresiva. Tú puedes probarlo antes a solas: entra al juego, abre Grupo, luego Eventos, y toca “Practicar a solas”.</p>
+  <button class="main">Guardar monstruo</button><button type="button" id="evquitar">Quitar evento</button></form>
+ <form id="factivos" hidden><h2>Monstruos de cada día</h2><p class="note">Marca 2 o más. Cada uno da su premio una vez al día a cada jugador, y los que marques siguen activos hasta que los cambies.</p>
+  <div class="marcas" id="diarios"></div><button class="main">Guardar monstruos</button></form>
+ <form id="fregalo" hidden><h2>Regalar gratis</h2><p class="note">No te cuesta monedas. Aquí también puedes regalar cosas de una fase que todavía está cerrada.</p>
+  <label for="rpara">Para quién<select id="rpara"></select></label>
+  <label for="rcosa">Qué regalas<select id="rcosa"></select></label>
+  <label for="rn" id="rnl">Cuántas<input id="rn" type="number" min="1" max="100000" value="100" required></label>
+  <button class="main">Regalar</button></form>
+ <form id="fvisitas" hidden><h2>Visitantes sorpresa</h2><p class="note">Llegan sin avisar y se quedan 10 minutos. No siempre vienen: en cada horario hay 60 % de probabilidad.</p>
+  <label for="vhoras">Horarios (a qué hora empieza cada uno, de 0 a 21)<input id="vhoras" placeholder="8, 14, 19" required></label>
+  <p class="note">Cada horario dura 3 horas. Con “8, 14, 19” pueden llegar de 8 a 11, de 14 a 17 y de 19 a 22.</p>
+  <div class="marcas" id="vquien"></div>
+  <label for="vya">Traer a alguien ahora mismo<select id="vya"></select></label>
+  <p class="note" id="vestado"></p><button class="main">Guardar visitantes</button></form>
  <form id="fetapas"><h2>Puntos para evolucionar</h2><p class="note" id="avance"></p>
   <p class="note">Escribe todos los que quieras y toca “Guardar todo” una sola vez.</p>
   <div class="cuatro"><label for="e1">Cría<input id="e1" type="number" min="1" required></label><label for="e2">Joven<input id="e2" type="number" min="1" required></label><label for="e3">Menki<input id="e3" type="number" min="1" required></label><label for="e4">Ancestral<input id="e4" type="number" min="1" required></label><label for="e5">Samurái Sakura<input id="e5" type="number" min="1" required></label><label for="e6">Súper Saiyajin<input id="e6" type="number" min="1" required></label><label for="e7">Ciel<input id="e7" type="number" min="1" required></label><label for="e8">Faraón Dorado<input id="e8" type="number" min="1" required></label><label for="e9">Cíber Neón<input id="e9" type="number" min="1" required></label><label for="e10">Galáctica<input id="e10" type="number" min="1" required></label><label for="e11">Dragón de Jade<input id="e11" type="number" min="1" required></label><label for="e12">GkHellsing<input id="e12" type="number" min="1" required></label><label for="e13">Rey Abisal<input id="e13" type="number" min="1" required></label><label for="e14">TTO<input id="e14" type="number" min="1" required></label><label for="e15">Fénix<input id="e15" type="number" min="1" required></label><label for="e16">Señor del Tiempo<input id="e16" type="number" min="1" required></label><label for="e17">Titán Primordial<input id="e17" type="number" min="1" required></label><label for="e18">Celestial<input id="e18" type="number" min="1" required></label><label for="e19">Origen<input id="e19" type="number" min="1" required></label></div></form>
