@@ -27,10 +27,15 @@
   <button class="main">Enviar a todos</button>
   <h3>Anuncios activos</h3><ul id="anuncios"></ul></form>
  <form id="fevento"><h2>Monstruo de fin de mes</h2><p class="note" id="evestado"></p>
-  <label for="evjefe">Monstruo<select id="evjefe"><option value="risas">Don Risas, el payaso del circo siniestro</option><option value="hueso">Huesón, el rey esqueleto</option><option value="ceniza">Vorax, el dragón del volcán</option><option value="abismo">Krakón, el kraken del abismo</option><option value="vacio">El Vacío, el ojo eterno</option><option value="dracula">Drácula, conde de la noche eterna</option><option value="medusa">Medusa, la reina de las mil serpientes</option><option value="anubis">Anubis, el que pesa los corazones</option><option value="fenrir">Fenrir, el lobo que rompió sus cadenas</option><option value="quetzal">Quetzalcóatl, la serpiente de plumas</option></select></label>
+  <label for="evjefe">Monstruo<select id="evjefe"><option value="risas">Don Risas, el payaso del circo siniestro</option><option value="hueso">Huesón, el rey esqueleto</option><option value="ceniza">Vorax, el dragón del volcán</option><option value="abismo">Krakón, el kraken del abismo</option><option value="vacio">El Vacío, el ojo eterno</option><option value="dracula">Drácula, conde de la noche eterna</option><option value="medusa">Medusa, la reina de las mil serpientes</option><option value="anubis">Anubis, el que pesa los corazones</option><option value="fenrir">Fenrir, el lobo que rompió sus cadenas</option><option value="quetzal">Quetzalcóatl, la serpiente de plumas</option></select></label><button type="button" class="pr" id="evprobar">Probar este monstruo</button>
   <label for="evdesde">Cuándo se abre la puerta<input id="evdesde" type="datetime-local" required></label>
-  <p class="note">Queda abierta 2 días. Se puede ir solo o en grupo de hasta 5 jugadores. Todos lo verán en Eventos con su cuenta regresiva. Tú puedes probarlo antes a solas: entra al juego, abre Grupo, luego Eventos, y toca “Practicar a solas”.</p>
-  <button class="main">Guardar monstruo</button><button type="button" id="evquitar">Quitar evento</button></form>
+  <label for="evdif" id="evdifl">Dificultad: <b id="evdifn"></b> de 100<input id="evdif" type="range" min="1" max="100" value="50"></label>
+  <p class="note">Queda abierta 2 días. Se puede ir solo o en grupo de hasta 5 jugadores. Todos lo verán en Eventos con su cuenta regresiva. Con “Probar” peleas tú a solas: no da premios ni toca el evento del grupo.</p>
+  <button class="main">Guardar monstruo</button><button type="button" id="evquitar">Quitar evento</button>
+  <div id="cola" hidden><h3>Programados</h3><p class="note">Puedes dejar listos los de los próximos meses. Toca uno para cambiarlo.</p><ul id="evlista"></ul></div></form>
+ <form id="fcal" hidden class="ancho"><h2>Calendario de monstruos</h2><p class="note">Elige de 2 a 6 para cada día. Cambian solos a medianoche y los jugadores ven los de mañana con candado.</p>
+  <div id="semana"></div><div class="row2"><button class="main">Guardar calendario</button><button type="button" id="calsug">Usar semana sugerida</button></div>
+  <h3>Dificultad de cada monstruo</h3><p class="note">De 1 (muy fácil) a 100 (brutal). Se guarda al soltar la barra, y “Probar” usa ese mismo número.</p><ul id="difs"></ul></form>
  <form id="factivos" hidden><h2>Monstruos de cada día</h2><p class="note">Marca 2 o más. Cada uno da su premio una vez al día a cada jugador, y los que marques siguen activos hasta que los cambies.</p>
   <div class="marcas" id="diarios"></div><button class="main">Guardar monstruos</button></form>
  <form id="fregalo" hidden><h2>Regalar gratis</h2><p class="note">No te cuesta monedas. Aquí también puedes regalar cosas de una fase que todavía está cerrada.</p>
@@ -44,6 +49,7 @@
   <div class="marcas" id="vquien"></div>
   <label for="vya">Traer a alguien ahora mismo<select id="vya"></select></label>
   <p class="note" id="vestado"></p><button class="main">Guardar visitantes</button></form>
+ <section id="fchat" class="caja" hidden><h2>Chat del grupo</h2><p class="note">Solo se guardan los últimos 20 mensajes.</p><ul id="chatl"></ul><button type="button" id="chatx">Borrar todos</button></section>
  <form id="fetapas"><h2>Puntos para evolucionar</h2><p class="note" id="avance"></p>
   <p class="note">Escribe todos los que quieras y toca “Guardar todo” una sola vez.</p>
   <div class="cuatro"><label for="e1">Cría<input id="e1" type="number" min="1" required></label><label for="e2">Joven<input id="e2" type="number" min="1" required></label><label for="e3">Menki<input id="e3" type="number" min="1" required></label><label for="e4">Ancestral<input id="e4" type="number" min="1" required></label><label for="e5">Samurái Sakura<input id="e5" type="number" min="1" required></label><label for="e6">Súper Saiyajin<input id="e6" type="number" min="1" required></label><label for="e7">Ciel<input id="e7" type="number" min="1" required></label><label for="e8">Faraón Dorado<input id="e8" type="number" min="1" required></label><label for="e9">Cíber Neón<input id="e9" type="number" min="1" required></label><label for="e10">Galáctica<input id="e10" type="number" min="1" required></label><label for="e11">Dragón de Jade<input id="e11" type="number" min="1" required></label><label for="e12">GkHellsing<input id="e12" type="number" min="1" required></label><label for="e13">Rey Abisal<input id="e13" type="number" min="1" required></label><label for="e14">TTO<input id="e14" type="number" min="1" required></label><label for="e15">Fénix<input id="e15" type="number" min="1" required></label><label for="e16">Señor del Tiempo<input id="e16" type="number" min="1" required></label><label for="e17">Titán Primordial<input id="e17" type="number" min="1" required></label><label for="e18">Celestial<input id="e18" type="number" min="1" required></label><label for="e19">Origen<input id="e19" type="number" min="1" required></label></div></form>
@@ -55,6 +61,7 @@
 <div id="barra" hidden><span>Tienes cambios sin guardar</span><button type="button" id="nada">Descartar</button><button type="button" id="todo" class="main">Guardar todo</button></div>
 <p id="msg" role="status"></p>
 </main>
+<dialog id="segchat"><h2>¿Borrar todo el chat?</h2><p>Se quitan todos los mensajes para el grupo entero.</p><div class="two"><button id="chno">Cancelar</button><button id="chsi" class="danger">Borrar</button></div></dialog>
 <dialog id="seguro"><h2>¿Eliminar la cuenta?</h2><p id="quien"></p><div class="two"><button id="no">Cancelar</button><button id="si" class="danger">Eliminar</button></div></dialog>
 <script src="config.js"></script>
 <script src="admin.js"></script>

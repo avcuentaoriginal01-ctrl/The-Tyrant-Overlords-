@@ -2,7 +2,7 @@ header a{color:#fff;font-weight:700;min-height:44px;display:flex;align-items:cen
 main{max-width:1100px;margin:0 auto;padding:20px 16px 90px}
 #login{max-width:400px;margin:6vh auto 0}
 form,#cuentas{display:grid;gap:12px;align-content:start;background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px}
-#panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;grid-auto-flow:dense}
 #cuentas{grid-column:1/-1}
 h3{margin:6px 0 0;font-size:17px}
 textarea{display:block;width:100%;font:inherit;font-size:16px;color:inherit;border:2px solid var(--line);border-radius:14px;padding:8px 12px;resize:vertical}
@@ -20,3 +20,8 @@ main li strong{font-size:18px;font-variant-numeric:tabular-nums;white-space:nowr
 #barra{position:sticky;bottom:10px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-radius:18px;background:#29235a;color:#fff;font-weight:700}#barra span{flex:1 1 180px}#barra .main{background:#ffd15c;color:#29235a}#barra #nada{background:#fff2;color:#fff;box-shadow:none}
 input.mal{border-color:#d0432b;background:#fff0ec}
 .marcas{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:2px 12px}form[hidden],label[hidden]{display:none}
+.ancho{grid-column:1/-1}.caja{display:grid;gap:12px;align-content:start;background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px}.caja[hidden],#cola[hidden]{display:none}.caja>button{justify-self:start}
+main li button.pr,.pr{background:#ffd15c;color:#29235a;box-shadow:none;justify-self:start}input[type=range]{width:100%;min-height:32px;accent-color:#29235a;padding:0;border:0}
+#semana{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}#semana fieldset{border:2px solid var(--line);border-radius:14px;padding:6px 12px;margin:0}#semana legend{font-weight:800;padding:0 6px}#semana .marcas{grid-template-columns:1fr 1fr;gap:0 8px}#semana .check{min-height:40px;gap:6px;font-size:14px;line-height:1.1}
+.row2{display:flex;flex-wrap:wrap;gap:8px}#difs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 24px}#difs label{flex:1;display:grid;grid-template-columns:1fr auto;font-weight:700}#difs input{grid-column:1/-1}#chatl{max-height:320px;overflow-y:auto}
+@media(max-width:360px){#semana{grid-template-columns:1fr}}
