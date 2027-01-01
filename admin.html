@@ -18,46 +18,65 @@
  <button class="main">Entrar</button>
 </form>
 <div id="panel" hidden>
+ <div id="secs" role="group" aria-label="Secciones"><button type="button" data-ir="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Inicio</span><i></i></button><button type="button" data-ir="monstruos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4l3 4h8l3-4v9a7 7 0 0 1-14 0zM9.500 12h.01M14.500 12h.01M9 16q3 2 6 0"/></svg><span>Monstruos</span><i></i></button><button type="button" data-ir="jugadores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20q0-6 6-6t6 6zM16 4.500a3.300 3.300 0 0 1 0 6.200M17.500 14.300Q21 15.500 21 20"/></svg><span>Jugadores</span><i></i></button><button type="button" data-ir="avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l8 5V5l-8 5zM18 9q2 3 0 6"/></svg><span>Avisos</span><i></i></button><button type="button" data-ir="menki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l4 3h6l4-3v8a7 7 0 0 1-14 0zM9 13h.01M15 13h.01"/></svg><span>Menki</span><i></i></button></div>
+ <section class="sec" id="s-inicio" data-s="inicio" aria-label="Inicio" hidden>
+ <section id="resumen" class="ancho" aria-label="Resumen"></section>
+ <section id="fsobre" class="caja" hidden><h2>Sobres de quienes ganaron</h2><p class="note">El primer lugar de cada mes pide aquí su premio épico.</p><ul id="sobl"></ul></section>
  <form id="fpremio"><h2>Premio del mes</h2>
   <label for="premio">Premio<input id="premio" maxlength="200" placeholder="Por ejemplo: una pizza familiar"></label>
   <label for="premiados">Cuántos ganan<input id="premiados" type="number" min="1" max="100" required></label></form>
+ </section>
+ <section class="sec" id="s-monstruos" data-s="monstruos" aria-label="Monstruos" hidden>
+ <form id="fevento" class="ancho"><h2>Monstruo del mes</h2><p class="note" id="evestado"></p>
+  <div id="cola" hidden><ul id="evlista"></ul></div>
+  <details id="evmas" class="plega"><summary id="evtit">Programar otro monstruo</summary><div class="dentro">
+   <div class="par"><label for="evjefe">Monstruo<select id="evjefe"><option value="risas">Don Risas, el payaso del circo siniestro</option><option value="hueso">Huesón, el rey esqueleto</option><option value="ceniza">Vorax, el dragón del volcán</option><option value="abismo">Krakón, el kraken del abismo</option><option value="vacio">El Vacío, el ojo eterno</option><option value="dracula">Drácula, conde de la noche eterna</option><option value="medusa">Medusa, la reina de las mil serpientes</option><option value="anubis">Anubis, el que pesa los corazones</option><option value="fenrir">Fenrir, el lobo que rompió sus cadenas</option><option value="quetzal">Quetzalcóatl, la serpiente de plumas</option></select></label>
+   <label for="evdesde">Cuándo se abre la puerta<input id="evdesde" type="datetime-local" required></label></div>
+   <label for="evdif" id="evdifl">Dificultad: <b id="evdifn"></b> de 100<input id="evdif" type="range" min="1" max="100" value="50"></label>
+   <p class="note">Queda abierta 2 días, para ir solo o en grupo de hasta 5. Todos lo ven en Eventos con su cuenta regresiva.</p>
+   <div class="row2"><button class="main">Guardar monstruo</button><button type="button" id="evcancela" hidden>Cancelar cambio</button><button type="button" class="pr" id="evprobar">Probar este monstruo</button><button type="button" id="evquitar">Quitar evento</button></div>
+   <p class="note">“Probar” es una pelea a solas: no da premios ni toca el evento del grupo.</p></div></details></form>
+ <form id="fcal" hidden class="ancho"><h2>Monstruos de cada día</h2><p class="note">Toca un día para cambiar los suyos, de 2 a 6. Cambian solos a medianoche.</p>
+  <div id="semana"></div><div class="row2"><button class="main">Guardar calendario</button><button type="button" id="calsug">Usar semana sugerida</button></div>
+  <details class="plega"><summary>Probar un monstruo de los diarios</summary><div class="dentro"><p class="note">Todos pelean siempre al máximo. Su etiqueta (Fácil, Normal, Difícil, Hardcore o Divina) depende de cómo pelea cada uno.</p><ul id="difs"></ul></div></details></form>
+ <form id="factivos" hidden><h2>Monstruos de cada día</h2><p class="note">Marca 2 o más. Cada uno da su premio una vez al día a cada jugador, y los que marques siguen activos hasta que los cambies.</p>
+  <div class="marcas" id="diarios"></div><button class="main">Guardar monstruos</button></form>
+ </section>
+ <section class="sec" id="s-jugadores" data-s="jugadores" aria-label="Jugadores" hidden>
+ <form id="fregalo" class="ancho" hidden><h2>Regalar gratis</h2><p class="note">No te cuesta monedas. Aquí también puedes regalar cosas de una fase que todavía está cerrada.</p>
+  <label for="rpara">Para quién<select id="rpara"></select></label>
+  <label for="rcosa">Qué regalas<select id="rcosa"></select></label>
+  <label for="rn" id="rnl">Cuántas<input id="rn" type="number" min="1" max="100000" value="100" required></label>
+  <button class="main">Regalar</button></form>
+ <section id="cuentas" class="caja ancho"><h2>Cuentas <span id="cuantas"></span></h2>
+  <label for="buscar">Buscar<input id="buscar" type="search" autocomplete="off"></label>
+  <label class="check"><input type="checkbox" id="inactivos"> Solo quienes llevan 7 días o más sin entrar</label>
+  <ul id="lista"></ul></section>
+ </section>
+ <section class="sec" id="s-avisos" data-s="avisos" aria-label="Avisos" hidden>
  <form id="fanuncio"><h2>Nuevo anuncio</h2>
   <label for="titulo">Título<input id="titulo" maxlength="60" required></label>
   <label for="texto">Mensaje<textarea id="texto" maxlength="500" rows="3"></textarea></label>
   <button class="main">Enviar a todos</button>
   <h3>Anuncios activos</h3><ul id="anuncios"></ul></form>
- <form id="fevento"><h2>Monstruo de fin de mes</h2><p class="note" id="evestado"></p>
-  <label for="evjefe">Monstruo<select id="evjefe"><option value="risas">Don Risas, el payaso del circo siniestro</option><option value="hueso">Huesón, el rey esqueleto</option><option value="ceniza">Vorax, el dragón del volcán</option><option value="abismo">Krakón, el kraken del abismo</option><option value="vacio">El Vacío, el ojo eterno</option><option value="dracula">Drácula, conde de la noche eterna</option><option value="medusa">Medusa, la reina de las mil serpientes</option><option value="anubis">Anubis, el que pesa los corazones</option><option value="fenrir">Fenrir, el lobo que rompió sus cadenas</option><option value="quetzal">Quetzalcóatl, la serpiente de plumas</option></select></label><button type="button" class="pr" id="evprobar">Probar este monstruo</button>
-  <label for="evdesde">Cuándo se abre la puerta<input id="evdesde" type="datetime-local" required></label>
-  <label for="evdif" id="evdifl">Dificultad: <b id="evdifn"></b> de 100<input id="evdif" type="range" min="1" max="100" value="50"></label>
-  <p class="note">Queda abierta 2 días. Se puede ir solo o en grupo de hasta 5 jugadores. Todos lo verán en Eventos con su cuenta regresiva. Con “Probar” peleas tú a solas: no da premios ni toca el evento del grupo.</p>
-  <button class="main">Guardar monstruo</button><button type="button" id="evquitar">Quitar evento</button>
-  <div id="cola" hidden><h3>Programados</h3><p class="note">Puedes dejar listos los de los próximos meses. Toca uno para cambiarlo.</p><ul id="evlista"></ul></div></form>
- <form id="fcal" hidden class="ancho"><h2>Calendario de monstruos</h2><p class="note">Elige de 2 a 6 para cada día. Cambian solos a medianoche y los jugadores ven los de mañana con candado.</p>
-  <div id="semana"></div><div class="row2"><button class="main">Guardar calendario</button><button type="button" id="calsug">Usar semana sugerida</button></div>
-  <h3>Probar un monstruo</h3><p class="note">Todos pelean siempre al máximo. Su etiqueta (Fácil, Normal, Difícil, Hardcore o Divina) depende de cómo pelea cada uno.</p><ul id="difs"></ul></form>
- <form id="factivos" hidden><h2>Monstruos de cada día</h2><p class="note">Marca 2 o más. Cada uno da su premio una vez al día a cada jugador, y los que marques siguen activos hasta que los cambies.</p>
-  <div class="marcas" id="diarios"></div><button class="main">Guardar monstruos</button></form>
- <form id="fregalo" hidden><h2>Regalar gratis</h2><p class="note">No te cuesta monedas. Aquí también puedes regalar cosas de una fase que todavía está cerrada.</p>
-  <label for="rpara">Para quién<select id="rpara"></select></label>
-  <label for="rcosa">Qué regalas<select id="rcosa"></select></label>
-  <label for="rn" id="rnl">Cuántas<input id="rn" type="number" min="1" max="100000" value="100" required></label>
-  <button class="main">Regalar</button></form>
- <form id="fvisitas" hidden><h2>Visitantes sorpresa</h2><p class="note">Llegan sin avisar y se quedan 10 minutos. No siempre vienen: en cada horario hay 60 % de probabilidad.</p>
-  <label for="vhoras">Horarios (a qué hora empieza cada uno, de 0 a 21)<input id="vhoras" placeholder="8, 14, 19" required></label>
-  <p class="note">Cada horario dura 3 horas. Con “8, 14, 19” pueden llegar de 8 a 11, de 14 a 17 y de 19 a 22.</p>
-  <div class="marcas" id="vquien"></div>
-  <label for="vya">Traer a alguien ahora mismo<select id="vya"></select></label>
-  <p class="note" id="vestado"></p><button class="main">Guardar visitantes</button></form>
- <section id="fsobre" class="caja" hidden><h2>Sobres de quienes ganaron</h2><p class="note">El primer lugar de cada mes pide aquí su premio épico.</p><ul id="sobl"></ul></section>
  <section id="fchat" class="caja" hidden><h2>Chat del grupo</h2><p class="note">Solo se guardan los últimos 20 mensajes.</p><ul id="chatl"></ul><button type="button" id="chatx">Borrar todos</button></section>
- <form id="fetapas"><h2>Puntos para evolucionar</h2><p class="note" id="avance"></p>
+ </section>
+ <section class="sec" id="s-menki" data-s="menki" aria-label="Menki" hidden>
+ <section id="fvisitas" class="caja ancho" hidden><h2>Visitantes</h2><p class="note" id="vestado"></p>
+  <div id="vprog" hidden><ul id="vlista"></ul>
+   <form id="fvsem" class="plano"><h3 id="vtit">Armar la semana</h3><p class="note">Ponle fecha y hora a cada uno. Llega justo a esa hora y se queda 10 minutos. Deja vacío a quien no vaya a venir.</p>
+    <div id="vfilas"></div>
+    <label class="check"><input type="checkbox" id="vcada"> Repetir cada semana, el mismo día y a la misma hora</label>
+    <div class="row2"><button class="main">Guardar visitas</button><button type="button" id="vsug">Usar semana sugerida</button><button type="button" id="vlimpia">Vaciar</button></div></form></div>
+  <form id="fvya" class="plano"><h3>Traer a alguien ahora mismo</h3><div class="row2"><select id="vya" aria-label="Quién llega ahora"></select><button class="pr">Traer ahora</button></div></form>
+  <details class="plega"><summary>Llegadas al azar</summary><form id="fvazar" class="plano dentro"><label class="check" id="vazarl"><input type="checkbox" id="vazar"> También pueden llegar por sorpresa</label>
+   <p class="note">Cada horario dura 3 horas y hay 60 % de probabilidad de que llegue alguien, en un minuto al azar. Para una hora exacta, usa la semana de arriba.</p>
+   <label for="vhoras">Horarios, solo la hora, de 0 a 21<input id="vhoras" placeholder="8, 14, 19" required></label>
+   <div class="marcas" id="vquien"></div><button class="main">Guardar llegadas al azar</button></form></details></section>
+ <form id="fetapas" class="ancho"><h2>Puntos para evolucionar</h2><p class="note" id="avance"></p>
   <p class="note">Escribe todos los que quieras y toca “Guardar todo” una sola vez.</p>
   <div class="cuatro"><label for="e1">Cría<input id="e1" type="number" min="1" required></label><label for="e2">Joven<input id="e2" type="number" min="1" required></label><label for="e3">Menki<input id="e3" type="number" min="1" required></label><label for="e4">Ancestral<input id="e4" type="number" min="1" required></label><label for="e5">Samurái Sakura<input id="e5" type="number" min="1" required></label><label for="e6">Súper Saiyajin<input id="e6" type="number" min="1" required></label><label for="e7">Ciel<input id="e7" type="number" min="1" required></label><label for="e8">Faraón Dorado<input id="e8" type="number" min="1" required></label><label for="e9">Cíber Neón<input id="e9" type="number" min="1" required></label><label for="e10">Galáctica<input id="e10" type="number" min="1" required></label><label for="e11">Dragón de Jade<input id="e11" type="number" min="1" required></label><label for="e12">GkHellsing<input id="e12" type="number" min="1" required></label><label for="e13">Rey Abisal<input id="e13" type="number" min="1" required></label><label for="e14">TTO<input id="e14" type="number" min="1" required></label><label for="e15">Fénix<input id="e15" type="number" min="1" required></label><label for="e16">Señor del Tiempo<input id="e16" type="number" min="1" required></label><label for="e17">Titán Primordial<input id="e17" type="number" min="1" required></label><label for="e18">Celestial<input id="e18" type="number" min="1" required></label><label for="e19">Origen<input id="e19" type="number" min="1" required></label></div></form>
- <section id="cuentas"><h2>Cuentas <span id="cuantas"></span></h2>
-  <label for="buscar">Buscar<input id="buscar" type="search" autocomplete="off"></label>
-  <label class="check"><input type="checkbox" id="inactivos"> Solo quienes llevan 7 días o más sin entrar</label>
-  <ul id="lista"></ul></section>
+ </section>
 </div>
 <div id="barra" hidden><span>Tienes cambios sin guardar</span><button type="button" id="nada">Descartar</button><button type="button" id="todo" class="main">Guardar todo</button></div>
 <p id="msg" role="status"></p>
