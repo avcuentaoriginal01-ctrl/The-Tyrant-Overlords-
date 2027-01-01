@@ -25,3 +25,4 @@ main li button.pr,.pr{background:#ffd15c;color:#29235a;box-shadow:none;justify-s
 #semana{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}#semana fieldset{border:2px solid var(--line);border-radius:14px;padding:6px 12px;margin:0}#semana legend{font-weight:800;padding:0 6px}#semana .marcas{grid-template-columns:1fr 1fr;gap:0 8px}#semana .check{min-height:40px;gap:6px;font-size:14px;line-height:1.1}
 .row2{display:flex;flex-wrap:wrap;gap:8px}#difs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 24px}#difs label{flex:1;display:grid;grid-template-columns:1fr auto;font-weight:700}#difs input{grid-column:1/-1}#chatl{max-height:320px;overflow-y:auto}
 @media(max-width:360px){#semana{grid-template-columns:1fr}}
+.txs{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500}#sobl .pr{align-self:start}
