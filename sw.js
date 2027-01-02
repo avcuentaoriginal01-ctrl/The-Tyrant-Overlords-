@@ -1,5 +1,5 @@
 // Permite instalar el juego y abrirlo sin conexión: primero la red y, si falla, la copia guardada.
-const CACHE='menki-38',FILES=['./','estilo.css?v=38','config.js','juego.js?v=38','icon-192.png','icon-512.png','manifest.webmanifest'];
+const CACHE='menki-39',FILES=['./','estilo.css?v=39','config.js','juego.js?v=39','icon-192.png','icon-512.png','manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('menki-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
