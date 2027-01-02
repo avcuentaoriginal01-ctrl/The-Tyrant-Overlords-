@@ -27,6 +27,7 @@
   <label for="premiados">Cuántos ganan<input id="premiados" type="number" min="1" max="100" required></label></form>
  </section>
  <section class="sec" id="s-monstruos" data-s="monstruos" aria-label="Monstruos" hidden>
+ <section id="agenda" class="ancho" aria-label="Agenda de monstruos" hidden></section>
  <form id="fevento" class="ancho"><h2>Monstruo del mes</h2><p class="note" id="evestado"></p>
   <div id="cola" hidden><ul id="evlista"></ul></div>
   <details id="evmas" class="plega"><summary id="evtit">Programar otro monstruo</summary><div class="dentro">
@@ -36,9 +37,9 @@
    <p class="note">Queda abierta 2 días, para ir solo o en grupo de hasta 5. Todos lo ven en Eventos con su cuenta regresiva.</p>
    <div class="row2"><button class="main">Guardar monstruo</button><button type="button" id="evcancela" hidden>Cancelar cambio</button><button type="button" class="pr" id="evprobar">Probar este monstruo</button><button type="button" id="evquitar">Quitar evento</button></div>
    <p class="note">“Probar” es una pelea a solas: no da premios ni toca el evento del grupo.</p></div></details></form>
- <form id="fcal" hidden class="ancho"><h2>Monstruos de cada día</h2><p class="note">Toca un día para cambiar los suyos, de 2 a 6. Cambian solos a medianoche.</p>
-  <div id="semana"></div><div class="row2"><button class="main">Guardar calendario</button><button type="button" id="calsug">Usar semana sugerida</button></div>
-  <details class="plega"><summary>Probar un monstruo de los diarios</summary><div class="dentro"><p class="note">Todos pelean siempre al máximo. Su etiqueta (Fácil, Normal, Difícil, Hardcore o Divina) depende de cómo pelea cada uno.</p><ul id="difs"></ul></div></details></form>
+ <form id="fcal" hidden class="ancho"><h2 id="calt">Monstruos de cada día</h2><p class="note">Toca un día para cambiar los suyos, de 2 a 6. Cambian solos a medianoche.</p>
+  <div id="semana"></div><div class="row2"><button class="main">Guardar calendario</button><button type="button" id="calsug">Usar semana sugerida</button><button type="button" id="calauto" hidden>Dejar en automático</button></div><p class="note" id="calest" hidden></p>
+  <details class="plega"><summary>Probar un monstruo de los diarios</summary><div class="dentro"><p class="note">Todos pelean siempre al máximo. Su etiqueta (Fácil, Normal, Difícil, Hardcore, Mítico o Divino) depende de cómo pelea cada uno.</p><ul id="difs"></ul></div></details></form>
  <form id="factivos" hidden><h2>Monstruos de cada día</h2><p class="note">Marca 2 o más. Cada uno da su premio una vez al día a cada jugador, y los que marques siguen activos hasta que los cambies.</p>
   <div class="marcas" id="diarios"></div><button class="main">Guardar monstruos</button></form>
  </section>

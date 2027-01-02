@@ -41,3 +41,6 @@ main li{flex-wrap:wrap}main li>div{min-width:150px}.ops{position:relative}.ops s
 form.plano{border:0;padding:0;border-radius:0;background:none}#vprog{display:grid;gap:12px}#vprog[hidden]{display:none}#vfilas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 14px}#vlista li:first-child{border-top:0}#vlista li>div[hidden],#vlista button[hidden]{display:none}#vya{flex:1;min-width:190px;max-width:340px}.plega>form.dentro{padding:4px 14px 14px}
 main li>form.cambia{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.cambia>b{flex:1 0 100%}.cambia>input{width:auto;flex:1 1 210px;min-width:0;max-width:300px}
 @media(max-width:760px){#vlista li>div{flex:1 0 100%}#vlista li>button{flex:1}}
+
+/* ---------- agenda de jefes ---------- */
+#agenda{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start}#agenda[hidden]{display:none}.agd .ahora{font-weight:800}.agd .par{grid-template-columns:1fr}.agd li>div{flex:1 0 100%}.agd li>button{flex:1}

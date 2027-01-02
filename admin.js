@@ -20,12 +20,12 @@ const campos=()=>({20:D.etapas.slice(1).map((_,i)=>i+1),11:[1,2,3,4,6,7,10,12,14
 function draw(){
  $('login').hidden=true;$('panel').hidden=false;$('out').hidden=false;
  set('premio',D.premio);set('premiados',D.premiados);{const u=campos();for(let i=1;i<20;i++){const e=$('e'+i),k=u.indexOf(i);e.disabled=k<0;e.parentNode.hidden=k<0;if(k>=0)set('e'+i,D.etapas[k+1])}}
- evento();extras();nuevo20();resumen();
+ evento();extras();nuevo20();agenda30();resumen();
  $('avance').textContent=`El grupo lleva ${D.total} puntos este mes y Menki está en la etapa ${D.etapa+1} de ${D.etapas.length}.`;
  $('anuncios').replaceChildren(...(D.anuncios.length?D.anuncios.map(a=>{const li=mk('li'),d=mk('div'),b=mk('button','Quitar');b.type='button';d.append(mk('b',a.titulo),mk('p',a.texto),mk('p',new Date(a.cuando).toLocaleDateString('es',{day:'numeric',month:'long'}),'note'));b.onclick=()=>act('admin_quitar_anuncio',{p_id:a.id},'Anuncio quitado');li.append(d,b);return li}):[mk('li','No hay anuncios.')]));
  list()}
 /* fecha en la hora de este equipo, como la pide el campo */
-const local=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);let evK=null,edita=null;const MES=Object.fromEntries([...$('evjefe').options].map(o=>[o.value,o.textContent.split(',')[0]])),nomJ=j=>MES[j]||MESN[j]||DIARIOS[j]||j;
+const local=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);let evK=null,edita=null;const MES=Object.fromEntries([...$('evjefe').options].map(o=>[o.value,o.textContent.split(',')[0]])),nomJ=j=>MES[j]||MESN[j]||DIARIOS[j]||DIVINO[j]||j;
 function evento(){const e=D.evento,k=JSON.stringify(e||null);$('fevento').hidden=!('evento'in D);$('evquitar').hidden=!e||!!D.eventos;$('evestado').textContent=!e?'Todavía no has elegido el monstruo de este mes.':e.ganado?'Ya lo vencieron. Si guardas otro, será un evento nuevo.':`${nomJ(e.jefe)} ${new Date(e.desde)>new Date()?'llega':'está abierto desde'} el ${new Date(e.desde).toLocaleString('es',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}.`;
  if(evK===k||edita)return;evK=k;const u=new Date();$('evjefe').value=e?.jefe||'risas';$('evdesde').value=local(e?new Date(e.desde):new Date(u.getFullYear(),u.getMonth()+1,0,20,0))}
 /* lo que llegó con 14-gran-final.sql; si todavía no se ejecuta, estas partes no se muestran */
@@ -87,7 +87,7 @@ function ir(s){const otra=s!=sec;sec=s;for(const x of SECS)$('s-'+x).hidden=x!=s
 for(const b of document.querySelectorAll('#secs [data-ir]'))b.onclick=()=>ir(b.dataset.ir);ir(sec);
 const valida=(f,s)=>{if($(f).checkValidity())return true;ir(s);return $(f).reportValidity()};
 /* lo importante de un vistazo; cada ficha lleva a su sección */
-function resumen(){const l=D.eventos||(D.evento?[D.evento]:[]),e=l.find(x=>!x.ganado&&!x.fin),pen=(D.sobres||[]).filter(s=>s.tipo&&!s.listo).length,viejo=l.filter(x=>x.ganado||x.fin).length,hoy=D.calendario?.[(new Date().getDay()+6)%7+1],ab=e&&new Date(e.desde)<=new Date();
+function resumen(){if(D.agenda)return resumen30();const l=D.eventos||(D.evento?[D.evento]:[]),e=l.find(x=>!x.ganado&&!x.fin),pen=(D.sobres||[]).filter(s=>s.tipo&&!s.listo).length,viejo=l.filter(x=>x.ganado||x.fin).length,hoy=D.calendario?.[(new Date().getDay()+6)%7+1],ab=e&&new Date(e.desde)<=new Date();
  const F=[['jugadores','Jugadores',D.jugadores.length,D.jugadores.filter(j=>j.dias<1).length+' entraron hoy'],['menki','Menki','Etapa '+(D.etapa+1),D.total+' puntos este mes'],['monstruos','Monstruo del mes',e?nomJ(e.jefe):'Ninguno',e?(ab?'Abierto desde el ':'Llega el ')+new Date(e.desde).toLocaleString('es',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}):viejo?'El anterior ya terminó':'Toca para programarlo']];
  if(hoy)F.push(['monstruos','Monstruos de hoy',hoy.length,hoy.map(j=>DIARIOS[j]||j).join(', ')]);if(D.visitas){const s=D.programa?.find(v=>new Date(v.cuando)>new Date());F.push(['menki','Visitante',D.visita?VISITAS[D.visita]||D.visita:'Nadie',s?`Sigue ${VISITAS[s.tipo]}: ${cuandoV(s.cuando)}`:'por ahora'])};F.push(['avisos','Anuncios activos',D.anuncios.length,D.anuncios[0]?.titulo||'Escribe uno']);
  for(const b of document.querySelectorAll('#secs [data-ir]')){const n=b.dataset.ir=='inicio'?pen:b.dataset.ir=='monstruos'?viejo:0;b.lastChild.textContent=n||''}
@@ -117,4 +117,29 @@ on('login',async()=>{try{const r=await rpc('entrar',{p_nombre:$('nick').value,p_
 $('out').onclick=()=>{token=null;gate()}; // sale del panel; la sesión del juego sigue abierta
 if(!SUPABASE_URL)msg('Falta configurar Supabase en js/config.js.');else if(token)act('admin_estado');else gate();
 setInterval(()=>{if(D&&!document.hidden&&!$('seguro').open)act('admin_estado')},30000);
+
+/* ---------- agenda (base 30): el jefe del mes, el de la semana y los del día, con día de inicio y de fin. Lo que no se elige sale solo ---------- */
+function agenda30(){const si=!!D.agenda;$('agenda').hidden=!si;if(!si)return;$('fevento').hidden=$('factivos').hidden=true;$('calt').textContent='Cada día de la semana';$('calauto').hidden=!D.dias_propios;$('calest').hidden=false;$('calest').textContent=D.dias_propios?'Ahora se usa tu calendario. Lo que pongas arriba con fechas tiene prioridad.':'Ahora está en automático: van rotando 3 cada día. Si guardas este calendario, se usa el tuyo.';
+ if(!nuevo('agenda',[D.agenda,D.meses,D.semanas,D.del_dia,D.hoy]))return;
+ const nom=o=>Object.fromEntries(Object.entries(o).map(([k])=>[k,nomJ(k)])),sem=Object.fromEntries([...Object.keys(MES).filter(k=>!DIARIOS[k]&&!MESN[k]),...Object.keys(MESN)].map(k=>[k,1]));
+ $('agenda').replaceChildren(
+  tarjeta30('mes','Jefe del mes','Los divinos. Siempre hay uno activo.',nom(DIVINO),D.meses),
+  tarjeta30('semana','Jefe de la semana','Cambia cada lunes.',nom(sem),D.semanas),
+  tarjeta30('dia','Monstruos del día','Los que pongas aquí salen primero esos días; si son menos de 3, se completa con otros.',nom(DIARIOS),null))}
+const DIVINO={serff:'Serff',beth:'Beth',flouwp:'Flouwp',romstom:'Romstom',yggdra:'Yggdra',astrea:'Astrea',luis:'Luis',quien:'¿Quién soy?'};
+/* las fechas vienen como 2027-01-31; se leen al mediodía para que el huso horario no las mueva */
+const fe30=(d,m='long')=>new Date(d+'T12:00').toLocaleDateString('es',{day:'numeric',month:m}),rango30=(a,b)=>a==b?'Solo el '+fe30(a):`Del ${fe30(a)} al ${fe30(b)}`;
+function tarjeta30(tipo,tit,nota,lista,turno){const f=mk('form',null,'agd'),sel=mk('select'),a=mk('input'),z=mk('input'),g=mk('button','Guardar','main'),can=mk('button','Cancelar cambio'),pr=mk('button','Probar','pr'),ul=mk('ul'),de=mk('details',null,'plega'),su=mk('summary','Elegir con fechas'),di=mk('div',null,'dentro'),pa=mk('div',null,'par'),ro=mk('div',null,'row2');let edi=null;
+ const mia=D.agenda.filter(x=>x.tipo==tipo).sort((x,y)=>x.desde<y.desde?-1:1),lab=(t,e)=>{const l=mk('label',t);l.append(e);return l},limpia=()=>{edi=null;su.textContent='Elegir con fechas';can.hidden=true;a.value=D.hoy;z.value=''};
+ sel.append(...Object.entries(lista).map(x=>op(...x)));a.type=z.type='date';a.required=z.required=true;a.min=z.min=D.hoy;a.value=D.hoy;can.type=pr.type='button';can.hidden=true;can.onclick=limpia;pr.onclick=()=>probar(sel.value);a.onchange=()=>{z.min=a.value||D.hoy;if(z.value&&z.value<a.value)z.value=a.value};
+ f.append(mk('h2',tit),mk('p',nota,'note'));
+ if(turno?.length){const s=turno.slice(1);f.append(mk('p',`Ahora: ${nomJ(turno[0].jefe)}, hasta el ${fe30(turno[0].hasta)}${turno[0].auto?' (automático)':''}`,'ahora'));if(s.length)f.append(mk('p','Siguen: '+s.map(x=>`${nomJ(x.jefe)} (${fe30(x.desde,'short')})`).join(', '),'note'))}else if(tipo=='dia')f.append(mk('p','Hoy: '+(D.del_dia||[]).map(nomJ).join(', '),'ahora'));
+ ul.append(...mia.map(x=>{const li=mk('li'),d=mk('div'),b=mk('button','Cambiar','pr'),q=mk('button','Quitar');b.type=q.type='button';d.append(mk('b',nomJ(x.jefe)),mk('p',rango30(x.desde,x.hasta)+(x.desde<=D.hoy?'. Activo ahora':''),'note'));
+  b.onclick=()=>{edi=x.id;sel.value=x.jefe;a.min=x.desde<D.hoy?x.desde:D.hoy;a.value=x.desde;z.value=x.hasta;su.textContent='Cambiando a '+nomJ(x.jefe);can.hidden=false;de.open=true;a.focus()};q.onclick=async()=>{q.disabled=true;await act('admin_agenda_quitar',{p_id:x.id},nomJ(x.jefe)+' ya no está en la agenda');q.disabled=false};li.append(d,b,q);return li}));
+ if(mia.length)f.append(ul);pa.append(lab('Empieza',a),lab('Termina',z));ro.append(g,can,pr);di.append(lab('Monstruo',sel),pa,ro);de.append(su,di);f.append(de);
+ f.onsubmit=async e=>{e.preventDefault();if(z.value<a.value)return msg('El día en que termina va después del día en que empieza.');g.disabled=true;await act('admin_agenda',{p_tipo:tipo,p_jefe:sel.value,p_desde:a.value,p_hasta:z.value,...(edi&&{p_id:edi})},nomJ(sel.value)+': '+rango30(a.value,z.value).toLowerCase());g.disabled=false};return f}
+$('calauto').onclick=async()=>{sucio.delete('cal');ant.cal=0;await act('admin_calendario',{p_semana:null},'Calendario en automático');barra()};
+function resumen30(){const m=D.meses[0],s=D.semanas[0],pen=(D.sobres||[]).filter(s=>s.tipo&&!s.listo).length,v=D.programa?.find(v=>new Date(v.cuando)>new Date()),F=[['jugadores','Jugadores',D.jugadores.length,D.jugadores.filter(j=>j.dias<1).length+' entraron hoy'],['menki','Menki','Etapa '+(D.etapa+1),D.total+' puntos este mes'],['monstruos','Jefe del mes',nomJ(m.jefe),'Hasta el '+fe30(m.hasta)],['monstruos','Jefe de la semana',nomJ(s.jefe),'Hasta el '+fe30(s.hasta)],['monstruos','Monstruos de hoy',D.del_dia.length,D.del_dia.map(nomJ).join(', ')]];
+ if(D.visitas)F.push(['menki','Visitante',D.visita?VISITAS[D.visita]||D.visita:'Nadie',v?`Sigue ${VISITAS[v.tipo]}: ${cuandoV(v.cuando)}`:'por ahora']);F.push(['avisos','Anuncios activos',D.anuncios.length,D.anuncios[0]?.titulo||'Escribe uno']);if(D.sobres)F.push(['inicio','Sobres',pen,pen?'por entregar':'Nada pendiente']);
+ if(nuevo('res',F))$('resumen').replaceChildren(...F.map(([s,t,v,d])=>{const b=mk('button');b.type='button';b.append(mk('span',t),mk('b',v),mk('small',d));b.onclick=()=>ir(s);return b}))}
 }
